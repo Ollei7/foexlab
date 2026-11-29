@@ -3,11 +3,11 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { dom, lade, ladeDatei, mitDb, plain } = require('../helfer');
 
-function feld(art, id) {
-  return `<div class="fx-feld" data-fx-id="${id}" data-fx-art="${art}" data-fx-titel="T"><div class="qtext"></div><div class="fx-werkzeug-flaeche"></div></div>`;
+function feld(art, id, konfig) {
+  return `<div class="fx-feld" data-fx-id="${id}" data-fx-art="${art}" data-fx-titel="T"${konfig ? " data-fx-konfig='" + JSON.stringify(konfig) + "'" : ''}><div class="qtext"></div><div class="fx-werkzeug-flaeche"></div></div>`;
 }
-function umgebung(art, id) {
-  const w = mitDb(dom(feld(art, id))); const FX = lade(w, 'store', 'felder');
+function umgebung(art, id, konfig) {
+  const w = mitDb(dom(feld(art, id, konfig))); const FX = lade(w, 'store', 'felder');
   ladeDatei(w, 'kurse/mzi/werkzeuge/mzikern.js');
   ladeDatei(w, 'kurse/mzi/werkzeuge/' + art + '.js');
   const el = w.document.querySelector('.fx-feld'), H = FX.felder.arten[art];
@@ -97,4 +97,42 @@ test('koinzidenz: Einzelphotonenquelle nie Koinzidenz, abgeschwächter Laser man
   assert.strictEqual(H.leer(H.wert(el)), false);
   assert.strictEqual(H.ohneProtokoll, true);
   assert.ok(w);
+});
+
+// ---- v3 (24.11.2026): weiße Felder zuerst, graue nach der gemeinsamen Besprechung ----
+test('vergleich teil="weiss": graue Felder gesperrt, erledigt mit allen weißen Feldern', () => {
+  const { M, el, H, wert } = umgebung('vergleich', 'drei-aufbauten/k1-vgl/vgl-tab', { teil: 'weiss' });
+  assert.deepStrictEqual(plain(M.VERGLEICH.GRAU), ['koinz-k', 'beschr-k', 'beschr-q']);
+  const grau = el.querySelectorAll('textarea.mzi-vgl-grau');
+  assert.strictEqual(grau.length, 3);
+  grau.forEach((t) => { assert.strictEqual(t.disabled, true); assert.strictEqual(t.placeholder, 'füllen wir gemeinsam aus'); });
+  assert.strictEqual(H.leer(wert()), true);
+  M.VERGLEICH.WEISS.forEach((k) => { el.querySelector(`[data-zelle="${k}"]`).value = 'Antwort ' + k; });
+  assert.strictEqual(wert().teil, 'weiss');
+  assert.strictEqual(H.leer(wert()), false);
+  assert.match(H.sperrhinweis(el), /weißen Felder/);
+  assert.strictEqual(M.VERGLEICH.ZEILEN[4][1], 'Beschreibung: Womit erklärt ihr die Beobachtungen bzw. sagt sie vorher?');
+});
+test('vergleich teil="grau": weiße Felder aus der ersten Tabelle (nur lesen), erledigt mit allen grauen Feldern', async () => {
+  const { w, FX, M, el, H, wert } = umgebung('vergleich', 'drei-aufbauten/k1-vgl-2/vgl-luecken', { teil: 'grau', quelle: 'drei-aufbauten/k1-vgl/vgl-tab' });
+  const s = await FX.store.oeffne('k'); await FX.felder.start(s);
+  const zellen = {}; M.VERGLEICH.WEISS.forEach((k) => { zellen[k] = 'weiß ' + k; });
+  await s.schreibe('drei-aufbauten/k1-vgl/vgl-tab', { teil: 'weiss', zellen });
+  w.document.dispatchEvent(new w.CustomEvent('fx:geaendert', { detail: { id: 'drei-aufbauten/k1-vgl/vgl-tab' } }));
+  await new Promise((r) => setTimeout(r, 30));
+  const n = el.querySelector('[data-zelle="nachweis-k"]');
+  assert.strictEqual(n.value, 'weiß nachweis-k'); assert.strictEqual(n.disabled, true);
+  assert.strictEqual(el.querySelector('[data-zelle="beschr-q"]').disabled, false);
+  assert.strictEqual(H.leer(wert()), true);
+  M.VERGLEICH.GRAU.forEach((k) => { el.querySelector(`[data-zelle="${k}"]`).value = 'grau ' + k; });
+  assert.strictEqual(H.leer(wert()), false);
+  const p = plain(H.protokoll(el, wert()));
+  assert.deepStrictEqual(p[0].zeilen[4].slice(1), ['grau beschr-k', 'grau beschr-q']);
+  assert.deepStrictEqual(p[0].zeilen[0].slice(1), ['weiß nachweis-k', 'weiß nachweis-q']);
+});
+test('dcaufbau modus="a1": nur die Zeichnung von Aufbau 1, ohne Zeitleiste', () => {
+  const { el, H } = umgebung('dcaufbau', 'drei-aufbauten/k1-a1/a1-skizze', { modus: 'a1' });
+  assert.strictEqual(el.querySelectorAll('svg').length, 1);
+  assert.ok(!el.querySelector('.mzi-zeitleiste'));
+  assert.strictEqual(H.ohneProtokoll, true);
 });

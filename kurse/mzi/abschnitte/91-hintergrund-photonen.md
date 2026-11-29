@@ -5,7 +5,7 @@ nachschlagen: true
 
 ## Hintergrund für Lehrkräfte {#hintergrund-photonen}
 
-**Modell.** Idealisierte Einzelphotonenquelle (jede Aussendung genau ein Photon), ideale Detektoren ohne Dunkelklicks, 50 : 50-Strahlteiler. Aufbau 1 und 2 sowie Strahlteiler 2 draußen: Detektor 1 und 2 je mit Wahrscheinlichkeit ½. Strahlteiler 2 drin: P(Detektor 1) = cos²(Δφ/2), P(Detektor 2) = sin²(Δφ/2). Jeder Klick wird einzeln ausgewürfelt, die Schwankungen sind also echte Statistik. Bei 5000 Photonen beträgt die Standardabweichung des Anteils 0,7 Prozentpunkte.
+**Modell.** Idealisierte Einzelphotonenquelle (jede Aussendung genau ein Photon), ideale Detektoren ohne Dunkelklicks, 50 : 50-Strahlteiler. Aufbau 1 und 2 sowie Strahlteiler 2 draußen: Detektor 1 und 2 je mit Wahrscheinlichkeit ½. Strahlteiler 2 drin: P(Detektor 1) = cos²(Δφ/2), P(Detektor 2) = sin²(Δφ/2). Jeder Klick wird einzeln ausgewürfelt, die Schwankungen sind also echte Statistik. Bei 1000 Photonen beträgt die Standardabweichung des Anteils 1,6 Prozentpunkte.
 
 **Keine Wege.** Die Simulation zeigt bewusst nur die Bauteile, keine Strahlengänge, keine Photonenbahnen und keine geteilten Photonen. Sichtbar sind Aussendung, Einstellung und Klicks, also Anfang und Ende des Experiments.
 

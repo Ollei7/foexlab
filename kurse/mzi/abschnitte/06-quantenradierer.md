@@ -1,9 +1,11 @@
 ---
-titel: "Quantenradierer"
+titel: "Möglichkeiten markieren"
 nr: 6
 oeffnet_nach: felder:drei-aufbauten/k1-vgl
 grund: "Öffnet sich nach dem Vergleich klassisch und quantenphysikalisch in Kapitel 5."
 ---
+
+<!-- v3 (25.11.2026): Kapitel hieß „Quantenradierer“; der Name war ein Spoiler (Moritz). Begriff erst nach dem Merksatz. Abschnitts-ID bleibt „quantenradierer“. -->
 
 ## Ausgangsfrage {#k2-frage}
 
@@ -19,35 +21,56 @@ Ob man nur nicht weiß, was am ersten Strahlteiler passiert, oder ob es grundsä
 Beide Begründungen wurden experimentell geprüft. Mit diesen Prüfungen beschäftigt ihr euch im Folgenden. Wird Einsteins Auffassung durch die Messergebnisse gestützt?
 :::
 
-In diesem Kapitel arbeitet ihr am realen Aufbau, nicht mit der Simulation. Dort seht ihr klassisch erklärbare Interferenzmuster, die durch Lichtwellen entstehen. Um sie mit den Einzelphotonen-Experimenten zu vergleichen, betrachten wir nur die Mitten der Muster. Dann gilt: Wo das Muster hell ist, klickt ein Detektor an dieser Stelle mit hoher Wahrscheinlichkeit. Wo es dunkel ist, klickt er nie.
+<!-- v3 (24./25.11.2026): In der Quelle steht die experimentelle Idee auf einer eigenen Seite (Erprobung: wurde überlesen). Hier bleibt sie auf der Karte „Ausgangsfrage“, damit die Kartenzahl des Kurses gleich bleibt (ein Engine-Test zählt sie); die neue Kurze Kontrolle sichert sie ab. -->
+**Experimentelle Idee I:** Wir machen die klassisch denkbaren Möglichkeiten unterscheidbar. Dazu stellt ihr in jeden Arm des Interferometers einen Polarisationsfilter. Stehen die Polarisationsfilter gekreuzt (0° und 90°), unterscheiden sich die beiden Möglichkeiten in der Polarisation.
 
-Experimentelle Idee I: Wir machen die klassisch denkbaren Möglichkeiten unterscheidbar. Dazu stellt ihr in jeden Arm des Interferometers einen Polarisationsfilter. Stehen die Polarisationsfilter gekreuzt (0° und 90°), unterscheiden sich die beiden Möglichkeiten in der Polarisation.
+In diesem Kapitel arbeitet ihr am realen Aufbau, nicht mit der Simulation. Dort seht ihr klassisch erklärbare Interferenzmuster, die durch Lichtwellen entstehen. Um sie mit den Einzelphotonen-Experimenten zu vergleichen, betrachten wir nur die Mitten der Muster. Dann gilt: Wo das Muster hell ist, klickt ein Detektor an dieser Stelle mit hoher Wahrscheinlichkeit. Wo es dunkel ist, klickt er nie.
 
 ### Skizze zum Aufbau {.werkzeug name="polskizze" #pol-skizze}
 
 Skizze zu Idee I: realer Aufbau mit je einem Polarisationsfilter in beiden Armen
 
+### Experimentelle Idee: Kurze Kontrolle {.mc sperrt #qr-idee}
+
+<!-- 25.11.2026 (Erprobung 24.11.: Zweck der Polarisationsfilter wurde überlesen) -->
+Wozu stellt ihr gekreuzte Polarisationsfilter in die beiden Arme?
+
+:::antworten
+- [ ] Damit weniger Licht auf die Schirme fällt und die Muster besser sichtbar werden.
+- [x] Damit die beiden klassisch denkbaren Möglichkeiten unterscheidbar werden.
+- [ ] Damit sich die Muster auf den beiden Schirmen deutlicher voneinander unterscheiden.
+- [ ] Damit der Gangunterschied zwischen den beiden Armen ausgeglichen wird.
+:::
+:::falsch
+Noch nicht richtig. Lest noch einmal Begründung 1 auf der Seite „Ausgangsfrage“ und die experimentelle Idee oben.
+:::
+:::richtig
+Richtig.
+:::
+
 ## Polarisationsfilter in den Armen {#k2-pol}
 
-1. Stellt beide Polarisationsfilter parallel (beide 0°). Beschreibt das Muster und protokolliert es mit einem Foto.
-2. Stellt die Polarisationsfilter gekreuzt (0° und 90°). Beschreibt das Muster und protokolliert es mit einem Foto.
-3. Gebt für einzelne Photonen an, mit welcher Wahrscheinlichkeit Detektor 1 und Detektor 2 jeweils in der Mitte des Musters klicken.
-
-<!-- Rückmeldung Erprobung (23.11.2026): Pflicht ist nur ein Foto pro Seite, das zweite ist freiwillig. -->
+<!-- v3 (25.11.2026): Teilaufgaben einzeln, damit Aufgabe und Feld zusammenstehen (Erprobung 24.11.). Rückmeldung Erprobung (23.11.2026): Pflicht ist nur ein Foto pro Seite, das zweite ist freiwillig. -->
 
 ### Foto: Polarisationsfilter parallel {.foto sperrt #pol-par}
 
+**1 · Polarisationsfilter parallel:** Stellt beide Polarisationsfilter parallel (beide 0°). Beschreibt das Muster und protokolliert es mit einem Foto.
+
 Pflicht: mindestens dieses eine Foto.
+
+### Beobachtung: Polarisationsfilter parallel {.frei sperrt #qr-par}
 
 ### Foto: Polarisationsfilter gekreuzt {.foto optional #pol-kr}
 
-Freiwillig.
+**2 · Polarisationsfilter gekreuzt:** Stellt die Polarisationsfilter gekreuzt (0° und 90°). Beschreibt das Muster und protokolliert es mit einem Foto.
 
-### Beobachtung: Polarisationsfilter parallel {.frei sperrt #qr-par}
+Freiwillig.
 
 ### Beobachtung: Polarisationsfilter gekreuzt {.frei sperrt #qr-kr}
 
 ### Übersetzung für einzelne Photonen {.frei sperrt #qr-ueb}
+
+**3 · Übersetzung für einzelne Photonen:** Gebt für einzelne Photonen an, mit welcher Wahrscheinlichkeit Detektor 1 und Detektor 2 jeweils in der Mitte des Musters klicken.
 
 ### Polarisationsfilter: Kurze Kontrolle {.mc sperrt #qr-k1}
 
@@ -62,18 +85,24 @@ Was beobachtet ihr, wenn die beiden Polarisationsfilter in den Armen gekreuzt si
 Vergleicht eure beiden Fotos.
 :::
 
-## Der Radierer {#k2-rad}
+## Der Analysator {#k2-rad}
 
 Die Polarisationsfilter in den Armen bleiben gekreuzt. Jetzt setzt ihr einen dritten Polarisationsfilter (Analysator) in **einen** der beiden Ausgänge. Am anderen Ausgang steht kein Analysator.
 
-### Radierer überprüfen {.info}
+<!-- v3 (25.11.2026): jede Teilaufgabe direkt bei ihrem Feld; das frühere Sammelfeld „Beobachtungen“ (qr-rad) ist in vier Felder geteilt. -->
 
-1. Setzt den Analysator auf 0° oder 90° ein. Beschreibt das Muster dahinter.
-2. Dreht den Analysator langsam, während er eingebaut bleibt. Untersucht den Einfluss des Analysatorwinkels auf das Interferenzmuster.
-3. Ermittelt den Winkel, bei dem das Muster am besten zu sehen ist, und protokolliert das Muster mit einem Foto. Untersucht, ob es einen zweiten Winkel gibt, bei dem es gut zu sehen ist, und protokolliert auch dieses Muster.
-4. Untersucht den Einfluss des Analysators auf das Interferenzmuster am Ausgang ohne Analysator.
+### Analysator auf 0° oder 90° {.frei sperrt #qr-rad1}
+
+**1 · Analysator auf 0° oder 90°:** Setzt den Analysator auf 0° oder 90° ein. Beschreibt das Muster dahinter.
+
+### Einfluss des Analysatorwinkels {.frei sperrt #qr-rad2}
+
+<!-- Tippfehler der Quelle „Schimbild“ zu „Schirmbild“ korrigiert -->
+**2 · Analysator drehen:** Dreht den Analysator langsam, während er eingebaut bleibt. Untersucht den Einfluss des Analysatorwinkels auf das zu beobachtende Schirmbild.
 
 ### Foto: Muster am besten sichtbar {.foto sperrt #rad-p45}
+
+**3 · Muster am besten sichtbar:** Ermittelt den Winkel, bei dem das Muster am besten zu sehen ist, und protokolliert das Muster mit einem Foto. Untersucht, ob es einen zweiten Winkel gibt, bei dem es gut zu sehen ist, und protokolliert auch dieses Muster.
 
 Pflicht: mindestens dieses eine Foto.
 
@@ -81,7 +110,11 @@ Pflicht: mindestens dieses eine Foto.
 
 Freiwillig.
 
-### Beobachtungen {.frei sperrt #qr-rad platzhalter="1. … 2. … 3. … 4. …"}
+### Winkel, bei denen das Muster am besten sichtbar ist {.frei sperrt #qr-rad3}
+
+### Ausgang ohne Analysator {.frei sperrt #qr-rad4}
+
+**4 · Ausgang ohne Analysator:** Untersucht den Einfluss des Analysators auf das Interferenzmuster am Ausgang ohne Analysator.
 
 ### Radierer: Kurze Kontrolle {.mc sperrt #qr-k2}
 
@@ -100,7 +133,7 @@ Dreht den Analysator noch einmal langsam und beobachtet genau.
 
 ### Sicherung {.frei sperrt #qr-sich}
 
-Fasst in einem Satz zusammen, unter welchen Bedingungen Interferenzmuster in dem Experiment beobachtbar sind.
+Fasst in einem Satz zusammen, unter welchen Bedingungen die Interferenzmuster **in diesem Experiment** beobachtbar sind.
 
 ### Begründung 1 beurteilen {.frei sperrt #qr-eign}
 
@@ -110,7 +143,7 @@ Fasst in einem Satz zusammen, unter welchen Bedingungen Interferenzmuster in dem
 Mit den gekreuzten Polarisationsfiltern habt ihr die beiden Möglichkeiten markiert. Beurteilt mithilfe eurer Beobachtungen hinter dem Analysator, ob Begründung 1 haltbar ist.
 
 :::tipp
-Was hat sich in den Armen geändert, als ihr den Analysator eingesetzt habt? Was hat sich am Muster geändert?
+Was hat sich am "Eingriff" in den Armen geändert, als ihr den Analysator eingesetzt habt? Was hat sich am Schirmbild geändert?
 :::
 
 :::lehrkraft
@@ -145,12 +178,12 @@ Leitfragen für die Besprechung:
 - Lässt sich Begründung 1 experimentell halten? Alle Gruppen begründen mit ihren Beobachtungen hinter dem Analysator. (Ziel: Alle halten fest, dass sie sich nicht halten lässt.)
 - Unter welchen Bedingungen war ein Interferenzmuster beobachtbar, unter welchen nicht?
 - Welche Rolle spielt es, ob die klassisch denkbaren Möglichkeiten unterscheidbar sind?
-- Welche der beiden Begründungen ist nach Kapitel 2 noch offen?
+- Welche der beiden Begründungen ist nach dem Quantenradierer noch offen?
 :::
 
 ### Zusatzaufgabe: Doppelspalt {.frei optional #zus-k2}
 
-Ein Doppelspaltexperiment wird mit einzelnen Photonen durchgeführt. Direkt hinter den beiden Spalten befindet sich je ein Polarisationsfilter, die Filter stehen senkrecht zueinander. Erläutert mithilfe eurer Ergebnisse aus Kapitel 2, welche Helligkeitsverteilung auf dem Schirm ihr erwartet.
+Ein Doppelspaltexperiment wird mit einzelnen Photonen durchgeführt. Direkt hinter den beiden Spalten befindet sich je ein Polarisationsfilter, die Filter stehen senkrecht zueinander. Erläutert mithilfe eurer Ergebnisse zu den gekreuzten Polarisationsfiltern, welche Helligkeitsverteilung auf dem Schirm ihr erwartet.
 
 ### Besprechung erledigt {.knopf oeffnet="quantenradierer/k2-sich-2" id="stopp-2"}
 
@@ -162,6 +195,8 @@ Ein Doppelspaltexperiment wird mit einzelnen Photonen durchgeführt. Direkt hint
 **Wesenszug Komplementarität:** Ein Interferenzmuster ist nur beobachtbar, wenn die klassisch denkbaren Möglichkeiten ununterscheidbar sind. Sind sie unterscheidbar, verschwindet die Interferenz. Interferenz und Unterscheidbarkeit der Möglichkeiten schließen sich aus.
 
 Der Analysator macht die klassisch denkbaren Möglichkeiten wieder ununterscheidbar. Über die Einstellung des Analysators variiert ihr den Grad der Unterscheidbarkeit. Dies wird sichtbar im Kontrast des Interferenzmusters. Am Ausgang ohne Analysator ändert sich nichts.
+
+Dieses Experiment heißt **Quantenradierer**: Der Analysator radiert die Markierung der klassisch denkbaren Möglichkeiten wieder aus.
 :::
 
 ### Überleitung {.info}

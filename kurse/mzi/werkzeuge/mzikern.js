@@ -8,7 +8,8 @@
 
   /* ===================== Einstellungen (Schwellen der Spec) ===================== */
   const EINST = {
-    AUFBAU_PHOTONEN: 5000,   // Aufbauten: Photonen pro Aufbau, bevor der Abgleich frei wird
+    AUFBAU_PHOTONEN: 1000,   // Aufbauten: Photonen pro Aufbau, bevor der Abgleich frei wird (v3, 24.11.2026: 1000 statt 5000)
+    ABGL_TOL: 8,             // Abgleich: Hypothese passt, wenn D1 höchstens 8 Prozentpunkte abweicht und Koinzidenz höchstens 8 % (v3, 24.11.2026)
     SPIEGEL_PHASEN: 5,       // Armlänge verändern: verschiedene Gangunterschiede
     SPIEGEL_PHOTONEN: 1000,  // Spiegel verschieben: Photonen pro Messung
     EINZEL: 10,              // delayed choice, Schritt 1: Einzelmessungen
@@ -293,8 +294,11 @@
     const W = 420, H = 260, L = 56, R = 16, T = 16, B = 40, Y = (v) => T + (H - T - B) * (1 - v);
     let g = KOPF(W, H) + `<rect width="${W}" height="${H}" fill="#fff"/>`;
     [0, .25, .5, .75, 1].forEach((v) => { g += `<line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="${P.linie}"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end" ${A.label}>${v * 100} %</text>`; });
-    const N = n1 + n2, slot = (W - L - R) / 2, bw = 90;
-    [[n1, D1, 'Detektor 1', pred && pred[0]], [n2, D2, 'Detektor 2', pred && pred[1]]].forEach(([k, col, lab, hyp], i) => {
+    // v3 (24.11.2026): mit drei Werten der Hypothese ein dritter Balken „Koinzidenz“ (gemessen immer 0)
+    const balken = [[n1, D1, 'Detektor 1', pred && pred[0]], [n2, D2, 'Detektor 2', pred && pred[1]]];
+    if (pred && pred.length === 3) balken.push([0, P.grau, 'Koinzidenz', pred[2]]);
+    const N = n1 + n2, slot = (W - L - R) / balken.length, bw = balken.length === 3 ? 70 : 90;
+    balken.forEach(([k, col, lab, hyp], i) => {
       const x = L + slot * i + (slot - bw) / 2, f = N ? k / N : 0;
       if (N) {
         g += `<rect x="${x}" y="${Y(f)}" width="${bw}" height="${Y(0) - Y(f)}" fill="${col}"/>`;
@@ -353,6 +357,8 @@
     `.mzi-zeitleiste div{border-top-color:#444}`,
     `.mzi-regler input[type=range]{accent-color:#AEB9E0}`,
     `.mzi-vgl-frage th{background:#2A3048;color:#E2E2E2}`,
+    `.mzi-vgl textarea.mzi-vgl-grau{background:#2A2D36}`,
+    `.mzi-abgleich-passt{color:#E2E2E2}`,
     `.fx-karte .qtext blockquote{background:#3A3024;color:#E2E2E2}`,
     `.mzi-zelle,.mzi-log th,.mzi-log td,.mzi-pd th,.mzi-pd td{border-color:#444}`,
     `.mzi-balken{background:#333}`,
@@ -398,6 +404,11 @@
     `.mzi-pred-zeile{display:flex;align-items:center;gap:8px}` +
     `.mzi-pred-name{min-width:100px;font-weight:700;color:${P.navy}}` +
     `.mzi-pred-zeile input{width:5em;min-height:44px;font:inherit;text-align:center}` +
+    `.mzi-pred.mzi-p3 .mzi-pred-name{min-width:230px}` +
+    `.mzi-zaehler.mzi-p3{grid-template-columns:1fr 1fr 1fr}` +
+    `.mzi-zelle.mzi-dk{border-top-color:${P.grau}}` +
+    `.mzi-abgleich-passt{font-weight:600;color:${P.navy}}` +
+    `.mzi-abgleich textarea{width:100%;box-sizing:border-box;font:inherit;min-height:4.5em}` +
     /* Diagramme nebeneinander (Sortieren, Messdurchlauf, Ergebnis) und Fortschrittsbalken */
     `.mzi-diagramme{display:grid;gap:16px;margin:12px 0}` +
     `@media (min-width:900px){.mzi-diagramme{grid-template-columns:1fr 1fr}}` +
@@ -415,6 +426,7 @@
     `.mzi-vgl td{width:50%}` +
     `.mzi-vgl textarea{width:100%;box-sizing:border-box;font:inherit;min-height:4.5em}` +
     `.mzi-vgl-frage th{background:${P.blauTint};color:${P.navy}}` +
+    `.mzi-vgl textarea.mzi-vgl-grau{background:#EEF0F3;border-style:dashed}` +
     `.mzi-vgl-spalte{display:none;font-size:13px;color:${P.gedaempft}}` +
     `@media (max-width:640px){.mzi-vgl thead{display:none}.mzi-vgl td{display:block;width:auto}.mzi-vgl-spalte{display:block}}` +
     `.mzi-koinz{display:grid;gap:8px;max-width:480px}` +
