@@ -117,10 +117,11 @@ def test_kapitel6_stopp_knopf(h):
 
 def test_kapitel6_felder(h):
     # v3: Hypothesen und Abgleiche entfallen, neu ist die Kontrollfrage zu Begründung 1 (qr-k3)
-    for f in ("qr-par", "qr-kr", "qr-ueb", "qr-rad", "qr-sich", "qr-eign",
-              "pol-par", "pol-kr", "rad-p45", "rad-m45", "zus-k2", "qr-k1", "qr-k2", "qr-k3"):
-        assert f"/{f}" in h, f
-    for f in ("qr-hyp1", "qr-abgl1", "qr-hyp2", "qr-abgl2"):
+    # v3 (29.11.): Kontrolle zur experimentellen Idee (qr-idee, Karte k2-frage), Beobachtungen beim Analysator in vier Feldern
+    for f in ("qr-par", "qr-kr", "qr-ueb", "qr-rad1", "qr-rad2", "qr-rad3", "qr-rad4", "qr-sich", "qr-eign",
+              "pol-par", "pol-kr", "rad-p45", "rad-m45", "zus-k2", "qr-k1", "qr-k2", "qr-k3", "qr-idee"):
+        assert f"/{f}\"" in h, f
+    for f in ("qr-hyp1", "qr-abgl1", "qr-hyp2", "qr-abgl2", "qr-rad"):
         assert f"/{f}\"" not in h, f
 
 
@@ -178,7 +179,7 @@ def test_alle_werkzeuge_vorhanden(bau):
 
 
 def test_feste_feldkennungen_kapitel_5_bis_7(h):
-    for fid in ("drei-aufbauten/k1-a1/a1-why", "delayed-choice/k3-funk/dc-hyp", "drei-aufbauten/k1-vgl/vgl-tab", "muster/a-k4-gang/gu-werte"):
+    for fid in ("drei-aufbauten/k1-a2/a2-why", "delayed-choice/k3-funk/dc-hyp", "drei-aufbauten/k1-vgl/vgl-tab", "muster/a-k4-gang/gu-werte"):
         assert f'data-fx-id="{fid}"' in h, fid
 
 
@@ -192,9 +193,11 @@ def test_hintergruende_nachschlagen(h):
 
 def test_lehrkraft_kaesten(h):
     # v3: Erwartungshorizonte (Vergleichstabelle, Begründung 1, Vorhersage zu Begründung 2) und Leitfragen der Stopp-Karten; Kapitel 1-4 haben keine
-    for k, n in (("drei-aufbauten/k1-vgl", 1), ("quantenradierer/k2-sich-1", 2), ("delayed-choice/k3-funk", 1), ("delayed-choice/k3-sich-1", 1)):
+    # v3 (29.11.): Stopp nach der Vergleichstabelle mit Leitfragen, Hinweis bei den Abgleichen in Aufbau 2 und 3
+    for k, n in (("drei-aufbauten/k1-a2", 1), ("drei-aufbauten/k1-a3", 1), ("drei-aufbauten/k1-vgl", 2), ("quantenradierer/k2-sich-1", 2),
+                 ("delayed-choice/k3-funk", 1), ("delayed-choice/k3-sich-1", 1)):
         assert _karte(h, k).count('class="fx-lehrkraft"') == n, k
-    assert h.count('class="fx-lehrkraft"') == 5
+    assert h.count('class="fx-lehrkraft"') == 8
 
 
 def test_inhaltsabgleich_quelle():
@@ -318,3 +321,31 @@ def test_phasendifferenz_werkzeug_modus_schirm_und_infobox_davor(h):
     info = karte.index('<aside class="fx-info">')
     assert "Phasensprung von π/2" in karte[info:karte.index("</aside>", info)]
     assert info < karte.index('data-fx-id="muster/a-k4-muster/sphase"')
+
+
+def test_v3_kapitel5_aufbauten(h):
+    # Aufbau 1 nur Wahrscheinlichkeiten (Lückenfrage, drei Versuche), Aufbau 2 mit Koinzidenz, Abgleich nur bei Abweichung
+    a1 = _karte(h, "drei-aufbauten/k1-a1")
+    assert 'data-fx-id="drei-aufbauten/k1-a1/a1-wahrsch"' in a1 and 'data-fx-versuche="3"' in a1
+    for f in ("a1-pred", "a1-why", "a1-mess", "a1-kontrolle", "a1-abgl"):
+        assert f"k1-a1/{f}\"" not in h, f
+    for f in ("a2-kontrolle", "a3-kontrolle", "a3-int", "/pd\""):
+        assert f not in h, f
+    assert h.count('data-fx-art="abgleich"') == 2
+    assert "koinzidenz&quot;: &quot;ja" in _karte(h, "drei-aufbauten/k1-a2")
+    assert 'data-fx-id="drei-aufbauten/k1-a3/a3-mus"' in h
+    assert "mindestens 5000" not in h and "mindestens 1000" in h
+
+
+def test_v3_vergleich_in_zwei_teilen(h):
+    # weiße Felder → Stopp mit Wesenszügen → Haken „Besprechung beendet“ → graue Felder → Koinzidenz-Simulation (alles in einer Karte)
+    vgl = _karte(h, "drei-aufbauten/k1-vgl")
+    reihe = [vgl.index(x) for x in ('teil&quot;: &quot;weiss', 'data-fx-id="drei-aufbauten/k1-vgl/zus-k1"',
+                                     'data-fx-id="drei-aufbauten/k1-vgl/vgl-besprechung"', 'teil&quot;: &quot;grau', 'data-fx-art="koinzidenz"')]
+    assert reihe == sorted(reihe)
+    assert "k1-phase/zus-k1" not in h
+
+
+def test_v3_materialliste_mit_fotos(h):
+    karte = _karte(h, "aufbau/a-k3-material")
+    assert karte.count("<img") == 10 and "media/teil-fuss-eckig-foto.jpg" in karte

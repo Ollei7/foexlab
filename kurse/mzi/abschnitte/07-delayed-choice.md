@@ -10,7 +10,7 @@ grund: "Öffnet sich nach der Besprechung von Kapitel 6."
 <!-- Regel 14 bewusst verletzt: klassische Annahme, die geprüft wird -->
 Mit dem Quantenradierer habt ihr gesehen, dass sich Begründung 1 experimentell nicht halten lässt. Begründung 2 ist noch offen: „Physikalisch ist festgelegt, was passiert, wir wissen es nur nicht. Das Photon richtet sich schon bei der Emission nach dem Aufbau.“ Mit einem Aufbau, der feststeht, bevor die Quelle das Photon emittiert, lässt sie sich nicht prüfen. Deshalb schlug John Wheeler ein **Delayed-Choice-Experiment** vor.
 
-Experimentelle Idee II: Ein Zufallsgenerator entscheidet, ob der zweite Strahlteiler im Aufbau steht oder nicht. Diese Entscheidung wird verspätet (delayed) getroffen, nämlich nachdem das Photon den ersten Strahlteiler passiert haben muss. Diese Zeit lässt sich aus der Lichtgeschwindigkeit und dem Abstand der Bauteile bestimmen. Nach vielen Wiederholungen des Experiments vergleichen wir die Messergebnisse für beide Varianten (Strahlteiler eingebaut oder nicht).
+**Experimentelle Idee II:** Ein Zufallsgenerator entscheidet, ob der zweite Strahlteiler im Aufbau steht oder nicht. Diese Entscheidung wird verspätet (delayed) getroffen, nämlich nachdem das Photon den ersten Strahlteiler passiert haben muss. Diese Zeit lässt sich aus der Lichtgeschwindigkeit und dem Abstand der Bauteile bestimmen. Nach vielen Wiederholungen des Experiments vergleichen wir die Messergebnisse für beide Varianten (Strahlteiler eingebaut oder nicht).
 
 ## So funktioniert das Experiment {#k3-funk}
 
@@ -48,16 +48,30 @@ Was speichert die Zählelektronik für jedes Photon?
 - [ ] Über welche Möglichkeit das Photon gelaufen ist.
 :::
 
-### Vorhersage der Hypothese {.vermutung sperrt #dc-hyp platzhalter="Bei „drin“ müsste …, bei „draußen“ …"}
+### Kurze Kontrolle 3: Annahme {.mc sperrt #dc-q3}
 
+<!-- v3 (25.11.2026): sichert die Annahme vor der Hypothese ab; Hilfe zur Hypothese entfernt (Moritz). Regel 14 bewusst verletzt in der richtigen Antwort: klassische Annahme aus Begründung 2, die geprüft wird -->
 <!-- Regel 14 bewusst verletzt: klassische Annahme, die geprüft wird -->
 > **Begründung 2 (Festlegung vorab):** „Physikalisch ist festgelegt, was passiert, wir wissen es nur nicht, genau wie beim Würfeln oder beim Münzwurf. Das Photon richtet sich schon bei der Emission nach dem Aufbau: Ist Strahlteiler 2 eingebaut, zeigt es Interferenz. Ist er nicht eingebaut, steht fest, ob es am ersten Strahlteiler reflektiert oder transmittiert wurde.“
 
-Leitet aus Begründung 2 ab, was ihr bei „Strahlteiler 2 drin“ und bei „Strahlteiler 2 draußen“ an den Detektoren messen müsstet, wenn erst nach der Emission über den Aufbau entschieden wird. Schreibt eure Vorhersage auf, bevor ihr weitermacht.
+Welche Annahme steckt in Begründung 2?
 
-:::tipp
-Nach Begründung 2 richtet sich das Photon nach dem Aufbau, der bei der Emission besteht. Welcher Aufbau ist das, wenn der Zufallsgenerator erst später entscheidet?
+:::antworten
+- [x] Bei der Emission legt sich das Photon passend zu dem Aufbau fest, der in diesem Moment besteht.
+- [ ] Das Photon legt sich erst bei der Messung am Detektor auf ein bestimmtes Verhalten fest.
+- [ ] Der Zufallsgenerator legt fest, an welchem der beiden Detektoren das Photon nachgewiesen wird.
+- [ ] Der Aufbau hat keinen Einfluss darauf, an welchem Detektor ein Photon nachgewiesen wird.
 :::
+:::falsch
+Noch nicht richtig. Lest Begründung 2 noch einmal genau: Wann richtet sich das Photon nach dem Aufbau?
+:::
+:::richtig
+Richtig.
+:::
+
+### Vorhersage der Hypothese {.vermutung sperrt #dc-hyp platzhalter="Bei „drin“ müsste …, bei „draußen“ …"}
+
+Leitet aus Begründung 2 ab, was ihr bei „Strahlteiler 2 drin“ und bei „Strahlteiler 2 draußen“ an den Detektoren messen müsstet, wenn erst nach der Emission über den Aufbau entschieden wird. Schreibt eure Vorhersage auf, bevor ihr weitermacht.
 
 :::lehrkraft
 Erwartung: Nach Begründung 2 kann sich das Photon bei der Emission nur nach einem noch unentschiedenen Aufbau richten. Ändert sich der Aufbau danach, passt die Festlegung bei einem Teil der Photonen nicht zum Aufbau bei der Messung. Bei „drin“ wäre deshalb keine vollständige Interferenz zu erwarten, das Messergebnis müsste näher an 50 : 50 liegen. Gemessen wird: Bei „drin“ hängen die Zählraten wie in Aufbau 3 von Δs ab, bei „draußen“ je 50 %.
@@ -261,7 +275,7 @@ Leitfragen für die Besprechung:
 <div class="zlead"><!-- Regel 14 bewusst verletzt: Schlagzeile mit Bahnvorstellung und Rückwirkung, die die Lernenden beurteilen sollen -->Ein Zufallsgenerator legt den Aufbau erst fest, als das Photon längst unterwegs ist. Trotzdem passt das Messergebnis immer zum Aufbau. Hat das Photon seine Vergangenheit nachträglich geändert?</div>
 </figure>
 
-Die Zeitung „Quanten-Aktuell“ berichtet über das Delayed-Choice-Experiment. Beurteilt die Schlagzeile mithilfe eurer Ergebnisse aus Kapitel 3.
+Die Zeitung „Quanten-Aktuell“ berichtet über das Delayed-Choice-Experiment. Beurteilt die Schlagzeile mithilfe eurer Ergebnisse zum Delayed-Choice-Experiment.
 
 ### Besprechung erledigt {.knopf oeffnet="delayed-choice/k3-sich-2" id="stopp-3"}
 

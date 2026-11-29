@@ -57,6 +57,30 @@ Quelle ist jetzt „MZI Kurs Test v3“ (`Inhalte/` und `Technik/`, Stand 23.11.
 - Tippfehler der Quelle „Interferenzsmusters“ (Merksatz Komplementarität) ist im Kurs und in `MZI Kurs Test v3/Inhalte/6-quantenradierer.md` zu „Interferenzmusters“ korrigiert.
 - Hilfen der Quelle („Hilfe“ zum Aufklappen) sind `:::tipp`-Kästen, Zitate der Begründungen Blockzitate.
 
+## Fassung v3, Stand 29.11.2026: Kürzungen und Rückmeldungen aus der Erprobung vom 24.11.
+
+Quelle: „MZI Kurs Test v3“ (`Inhalte/` und `Technik/`), Stand 29.11.2026; verglichen mit der Sicherung `_Sicherung_2026-11-24_vor_Kuerzung` (= Stand des Kurses vom 23.11.). Der Inhaltsabgleich gegen `MZI Kurs Test v3/Inhalte` meldet keine fehlenden Sätze; gestrichene Sätze der Quelle stehen nicht mehr im Kurs.
+
+- **Kapitel 3, Materialliste:** Foto je Bauteil (`media/teil-*.jpg`, 600 px), auch das neue Foto des eckigen Fußes (`teil-fuss-eckig-foto.jpg`). Die Bildbeschreibungen stehen als alt-Text.
+- **Kapitel 5, Aufbau 1:** nur noch Angabe der Wahrscheinlichkeiten (nur D1, nur D2, Koinzidenz), ohne Messung. Lückenfrage mit Auswahllisten (0/25/50/75/100 %) statt Zahlenfeldern, `versuche="3"`, Rückmeldungen und Auflösung aus der Quelle (`#a1-wahrsch`). Zeichnung des Aufbaus über `dcaufbau modus="a1"`. Hypothese, Begründung, Messung, Kontrolle und Abgleich von Aufbau 1 entfallen.
+- **Kapitel 5, Aufbau 2:** Hypothese mit Koinzidenz (`vorhersage koinzidenz="ja"`, drei Werte, Summe 100 %); die Simulation zeigt Zähler und Spalte „Koinzidenz“ (immer 0).
+- **Kapitel 5, Messungen:** mindestens 1000 statt 5000 Photonen (`EINST.AUFBAU_PHOTONEN`), Hinweistext und Hintergrund (1000 Photonen, 1,6 Prozentpunkte) angepasst.
+- **Kapitel 5, Kurzkontrollen** nach Aufbau 1, 2 und 3 entfallen (in der Quelle gestrichen).
+- **Kapitel 5, Abgleich (Aufbau 2 und 3):** neue Feldart `abgleich` (in `werkzeuge/aufbau.js`). Passt die Hypothese (Detektor 1 höchstens 8 Prozentpunkte daneben, Koinzidenz höchstens 8 %), steht nur „Eure Hypothese passt zum Ergebnis.“ und das Feld ist ohne Eingabe erledigt; sonst die Aufgabe „Gebt an, welche Annahme …“ mit Textfeld. Die Entscheidung fällt einmal, sobald die Messung erledigt ist.
+- **Kapitel 5, Aufbau 3:** Phasendifferenz-Werkzeug (`#pd`) und Kontrolle zur Interferenz (`#a3-int`) entfallen. „Entstehung der gegensätzlichen Muster“ mit neuem Text und aufklappbarer Hilfe „Phasensprünge“, danach neue Kontrolle `#a3-mus`.
+- **Kapitel 5, Vergleichstabelle:** zuerst nur die weißen Felder (`vergleich teil="weiss"`), dann Stopp „Wartet hier …“ mit Leitfragen für Betreuende, Zusatzaufgabe Wesenszüge (von „Armlänge verändern“ hierher; Feld `zus-k1` liegt jetzt in `k1-vgl`), Wortspeicher-Aufgabe mit Notizfeld (`#vgl-notiz`), Haken „Die Besprechung ist beendet.“ (`#vgl-besprechung`), danach die grauen Felder (`vergleich teil="grau"`, `#vgl-luecken`) mit Wortspeicher und die Koinzidenz-Simulation. Neue Hilfetexte „Wo findet ihr das?“, neue Zeile „Beschreibung: Womit erklärt ihr die Beobachtungen bzw. sagt sie vorher?“.
+- **Kapitel 6:** Titel „Möglichkeiten markieren“ (Abschnitts-ID bleibt `quantenradierer`). „Experimentelle Idee I“ fett und vor dem Text zum realen Aufbau, neue Kontrolle `#qr-idee`. Teilaufgaben bei „Polarisationsfilter in den Armen“ und „Der Analysator“ (früher „Der Radierer“, Karten-ID `k2-rad` bleibt) stehen direkt bei ihren Feldern; das Sammelfeld `qr-rad` ist in `qr-rad1` bis `qr-rad4` geteilt. Neue Texte bei Sicherung, Merksatz (Satz zum Quantenradierer), Hilfe, Leitfrage und Zusatzaufgabe Doppelspalt.
+- **Kapitel 7:** „Experimentelle Idee II“ fett. Neue Kurze Kontrolle 3 „Welche Annahme steckt in Begründung 2?“ (`#dc-q3`, mit dem Zitat) vor der Vorhersage; die Hilfe zur Vorhersage entfällt. Neuer Text der Zusatzaufgabe Schlagzeile.
+
+**Abweichungen von der Quelle (Plattform, mit Moritz abgesprochen am 29.11.2026):**
+
+- Aufbau 1: Auswahllisten statt Zahlenfelder.
+- Der Knopf „Wesenszüge festhalten“ entfällt; Wortspeicher und Notizfeld stehen gleich darunter.
+- Die Koinzidenz-Simulation (in der Quelle nur für Lehrkräfte zum Vorführen) steht nach der Besprechung unter den grauen Feldern; im Betreuungsmodus ist sie während der Besprechung sichtbar.
+- Die Kartenzahl des Kurses bleibt 35 (ein Engine-Test zählt sie, Engine-Tests ändert ein Kurs-Zweig nicht): Die „Experimentelle Idee“ (in der Quelle eigene Seite) steht weiter auf der Karte „Ausgangsfrage“; „Die Besprechung ist beendet“ ist ein Haken in der Karte der Vergleichstabelle statt eines Knopfs mit neuer Seite.
+- Tippfehler der Quelle „Schimbild“ ist im Kurs zu „Schirmbild“ korrigiert; „Interferenzsmusters“ steht in der Quelle wieder, im Kurs bleibt „Interferenzmusters“ (beide in `abgleich-ausnahmen.txt`).
+- Gespeicherte Eingaben in weggefallenen oder verschobenen Feldern (`a1-pred`, `a1-why`, `a1-mess`, `a1-abgl`, Kontrollen, `pd`, `a3-int`, `qr-rad`, `zus-k1` in `k1-phase`, `a2-abgl`/`a3-abgl` als Freitext) erscheinen nicht mehr.
+
 ## Noch zu prüfen
 
 - **Phasensprünge Info:** Der Text ist ein Entwurf von Claude nach NUN-AB 01 (Kommentar „Entwurf von Claude … bitte prüfen“ im Markdown) und wurde unverändert übernommen.
@@ -66,3 +90,6 @@ Quelle ist jetzt „MZI Kurs Test v3“ (`Inhalte/` und `Technik/`, Stand 23.11.
 - **v3 – Lückenfrage Gangunterschied:** Rückmeldung bei richtiger Antwort („Richtig.“) ist ergänzt; die Quelle hat dort keinen Text.
 - **v3 – Vergleichstabelle:** In der Quelle lassen sich die Tabellenfelder auch mit dem Stift beschreiben; hier nur Tippen.
 - **v3 – Foto-Upload:** Die Ursache „Weiter bleibt gesperrt“ ist behoben und mit Tests abgesichert. Ob der robustere Bild-Import das Problem auf den Labor-iPads ganz löst, ist dort noch nicht erprobt; der Knopf „Ohne Foto weiter“ verhindert in jedem Fall, dass eine Gruppe hängen bleibt.
+- **v3 (29.11.) – Entwürfe von Claude in der Quelle:** Aufgabe Aufbau 1, Kontrolle „Gegensätzliche Muster“ und Wortspeicher-Aufgabe sind in der Quelle als „Entwurf Claude, bitte prüfen“ markiert und wurden unverändert übernommen.
+- **v3 (29.11.) – Rückmeldung „Richtig.“** bei den neuen Kontrollen (`a3-mus`, `qr-idee`, `dc-q3`) ergänzt; die Quelle hat dort keinen Text.
+- **v3 (29.11.) – Abgleich:** Grenze 8 Prozentpunkte wie in der Quelle; bei Aufbau 3 zählt nur Detektor 1.

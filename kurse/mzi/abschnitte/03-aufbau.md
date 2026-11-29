@@ -56,19 +56,21 @@ Noch nicht richtig. Überlegt, wie genau ein Interferometer justiert sein muss.
 
 ### Materialliste {.checkliste sperrt #material}
 
+<!-- v3 (26./29.11.2026): Foto je Bauteil wie in der Quelle (Technik/assets/teil-*.jpg) -->
+
 Holt die folgenden Bauteile an euren Platz und hakt ab, was ihr habt.
 
 :::liste
-1 × Laser
-2 × Spiegel
-2 × Strahlteiler
-1 × Aufweitungslinse
-1 × Justierhilfe
-1 × Schraubendreher
-2 × Schirme
-1 × Powerbank mit USB-Adapterkabel
-8 × Fuß mit eckiger Basis
-1 × runder Fuß mit Klemme (ggf. schon auf dem Breadboard)
+1 × Laser <img src="media/teil-laser.jpg" alt="Laser mit Powerbank" width="160">
+2 × Spiegel <img src="media/teil-spiegel.jpg" alt="Spiegel" width="160">
+2 × Strahlteiler <img src="media/teil-strahlteiler.jpg" alt="Strahlteiler" width="160">
+1 × Aufweitungslinse <img src="media/teil-linse.jpg" alt="Aufweitungslinse" width="160">
+1 × Justierhilfe <img src="media/teil-justierhilfe.jpg" alt="Justierhilfe" width="160">
+1 × Schraubendreher <img src="media/teil-schraubendreher.jpg" alt="Schraubendreher" width="160">
+2 × Schirme <img src="media/teil-schirm.jpg" alt="Schirm mit Fuß" width="160">
+1 × Powerbank mit USB-Adapterkabel <img src="media/teil-laser.jpg" alt="Laser mit Powerbank und Kabel" width="160">
+8 × Fuß mit eckiger Basis <img src="media/teil-fuss-eckig-foto.jpg" alt="Fuß mit eckiger Basis" width="160">
+1 × runder Fuß mit Klemme (ggf. schon auf dem Breadboard) <img src="media/teil-fuss-rund.jpg" alt="Runder Fuß mit Klemme" width="160">
 :::
 
 ## Aufbau und Justage {#a-k3-aufbau}

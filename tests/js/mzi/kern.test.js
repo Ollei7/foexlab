@@ -58,8 +58,12 @@ test('zwei SVGs auf einer Seite haben verschiedene Filter-IDs', () => {
   assert.ok(/<pattern id="([^"]+)"/.test(a));
 });
 test('EINST enthält die Schwellen der Spec', () => assert.deepStrictEqual(plain(M.EINST), {
-  AUFBAU_PHOTONEN: 5000, SPIEGEL_PHASEN: 5, SPIEGEL_PHOTONEN: 1000, EINZEL: 10, MW_PHOTONEN: 1000,
+  AUFBAU_PHOTONEN: 1000, ABGL_TOL: 8, SPIEGEL_PHASEN: 5, SPIEGEL_PHOTONEN: 1000, EINZEL: 10, MW_PHOTONEN: 1000,
   S2_REIHEN: 3, S3_PHASEN: 3, S3_JE: 2, REGLER_SCHRITT: 22.5, LAUF_SCHRITT: 22.5, LAUF_MS: 400 }));
+test('balkenSVG: mit drei Hypothesenwerten ein dritter Balken Koinzidenz (v3)', () => {
+  assert.ok(!M.balkenSVG(50, 50, [50, 50]).includes('Koinzidenz'));
+  assert.ok(M.balkenSVG(50, 50, [40, 40, 20]).includes('Koinzidenz'));
+});
 test('polSkizzeSVG und Diagramme liefern SVG', () => {
   assert.ok(M.polSkizzeSVG().startsWith('<svg'));
   assert.ok(M.ratenSVG([], []).includes('Noch keine Messwerte.'));
