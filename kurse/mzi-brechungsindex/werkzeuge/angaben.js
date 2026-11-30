@@ -1,7 +1,7 @@
 /* Werkzeug „angaben“ (Kapitel 5, Brechungsindex berechnen): Angaben zum eigenen Aufbau.
-   Die Gruppe wählt die Wellenlänge ihres Lasers (532 nm grün oder 632,8 nm rot, Helium-Neon) und trägt den im Labor
+   Die Gruppe wählt die Wellenlänge ihres Lasers (532 nm grün oder 632 nm rot) und trägt den im Labor
    gemessenen Außendruck p₀ in mbar ein. Die Länge der Küvette ist fest und kommt aus dem Attribut laenge="5 cm".
-   Gespeichert wird {lambda: '532' | '632.8' | '', p0: '<Eingabe als Text>'}.
+   Gespeichert wird {lambda: '532' | '632' | '', p0: '<Eingabe als Text>'}.
    Im Kurs: ### Angaben zu eurem Aufbau {.werkzeug name="angaben" laenge="5 cm" sperrt #br-angaben}
    Erledigt (für sperrt), sobald eine Wellenlänge gewählt und ein Außendruck größer als 0 eingetragen ist.
    Gespeichert wird nur über wert/laden; altes JavaScript (kein ?. und ??, kein import/export). */
@@ -10,7 +10,7 @@
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LASER = [
     { wert: '532', text: '532 nm (grün)' },
-    { wert: '632.8', text: '632,8 nm (rot, Helium-Neon)' }
+    { wert: '632', text: '632 nm (rot)' }
   ];
 
   function konfig(el) {
@@ -27,7 +27,8 @@
   }
 
   function sauber(w) {
-    const lambda = w && typeof w.lambda === 'string' && LASER.some((l) => l.wert === w.lambda) ? w.lambda : '';
+    const alt = w && w.lambda === '632.8' ? '632' : (w ? w.lambda : '');   // früher gespeicherter Wert (bis 30.11.)
+    const lambda = typeof alt === 'string' && LASER.some((l) => l.wert === alt) ? alt : '';
     const p0 = w && w.p0 != null ? String(w.p0).trim() : '';
     return { lambda: lambda, p0: p0 };
   }

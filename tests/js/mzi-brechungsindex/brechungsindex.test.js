@@ -65,8 +65,8 @@ test('angaben: zwei Laser zur Wahl, Feld für p₀, feste Länge der Küvette', 
   H.init(el); H.init(el);
   const r = el.querySelectorAll('input[type=radio]');
   assert.strictEqual(r.length, 2);
-  assert.deepStrictEqual(Array.prototype.map.call(r, (x) => x.value), ['532', '632.8']);
-  assert.ok(/632,8 nm \(rot, Helium-Neon\)/.test(el.textContent));
+  assert.deepStrictEqual(Array.prototype.map.call(r, (x) => x.value), ['532', '632']);
+  assert.ok(/632 nm \(rot\)/.test(el.textContent));
   assert.ok(el.querySelector('.fx-angaben-p0'));
   assert.ok(/L = 5 cm/.test(el.querySelector('.fx-angaben-laenge').textContent));
   assert.deepStrictEqual(plain(H.wert(el)), { lambda: '', p0: '' });
@@ -81,7 +81,7 @@ test('angaben: erst erledigt mit Wellenlänge und gültigem Außendruck', () => 
   assert.strictEqual(H.leer({ lambda: '532', p0: 'viel' }), true);
   assert.strictEqual(H.leer({ lambda: '532', p0: '0' }), true);
   assert.strictEqual(H.leer({ lambda: '700', p0: '1008' }), true);
-  assert.strictEqual(H.leer({ lambda: '632.8', p0: '1008,5' }), false);
+  assert.strictEqual(H.leer({ lambda: '632', p0: '1008,5' }), false);
   assert.strictEqual(H.begonnen({ lambda: '532', p0: '' }), true);
   assert.strictEqual(H.begonnen({ lambda: '', p0: '' }), false);
 });
@@ -90,9 +90,18 @@ test('angaben: laden zeigt den gespeicherten Wert, wert liest ihn wieder', () =>
   const { FX, el } = angUmgebung();
   const H = FX.felder.arten.angaben;
   H.init(el);
-  H.laden(el, { lambda: '632.8', p0: '998' });
-  assert.deepStrictEqual(plain(H.wert(el)), { lambda: '632.8', p0: '998' });
-  assert.strictEqual(el.querySelector('input[value="632.8"]').checked, true);
+  H.laden(el, { lambda: '632', p0: '998' });
+  assert.deepStrictEqual(plain(H.wert(el)), { lambda: '632', p0: '998' });
+  assert.strictEqual(el.querySelector('input[value="632"]').checked, true);
+});
+
+test('angaben: früher gespeicherter Wert 632.8 wird als 632 nm (rot) geladen', () => {
+  const { FX, el } = angUmgebung();
+  const H = FX.felder.arten.angaben;
+  H.init(el);
+  H.laden(el, { lambda: '632.8', p0: '1005' });
+  assert.deepStrictEqual(plain(H.wert(el)), { lambda: '632', p0: '1005' });
+  assert.strictEqual(H.leer({ lambda: '632.8', p0: '1005' }), false);
 });
 
 test('angaben: Protokoll als Tabelle mit λ, p₀ und L', () => {
@@ -113,6 +122,6 @@ test('angaben: Rechnung mit den Werten der Angaben ergibt n ≈ 1,00027 (532 nm,
   // n = 1 + m · λ/L · p₀ (Formel im Kurstext); Plausibilität der Lehrkraft-Erwartung
   const n = 1 + 0.025 * (532e-9 / 0.05) * 1013;
   assert.ok(Math.abs(n - 1.00027) < 0.00001);
-  const m632 = 0.025 * 532 / 632.8;
+  const m632 = 0.025 * 532 / 632;
   assert.ok(Math.abs(m632 - 0.021) < 0.0005);
 });

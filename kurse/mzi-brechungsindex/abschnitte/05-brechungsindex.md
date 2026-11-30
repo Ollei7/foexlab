@@ -125,7 +125,7 @@ Hinweis: \(\lambda\), \(L\) und \(p_0\) müssen in zueinander passenden Einheite
 
 ### Angaben zu eurem Aufbau {.werkzeug name="angaben" laenge="5 cm" sperrt #br-angaben}
 
-<!-- 30.11. (Moritz): Die Gruppen wählen die Wellenlänge ihres Lasers selbst (532 nm grün oder 632,8 nm rot, Helium-Neon) und messen den Außendruck p₀ im Labor; L = 5 cm bleibt fest. Vorher stand im Text λ = 532 nm und p₀ = 1013 mbar. -->
+<!-- 30.11. (Moritz): Die Gruppen wählen die Wellenlänge ihres Lasers selbst (532 nm grün oder 632 nm rot) und messen den Außendruck p₀ im Labor; L = 5 cm bleibt fest. Vorher stand im Text λ = 532 nm und p₀ = 1013 mbar. -->
 Wählt die Wellenlänge eures Lasers aus. Messt den Außendruck \(p_0\) im Labor und tragt ihn in mbar ein.
 
 ### Rechenweg und Ergebnis {.frei sperrt #br-rechnung platzhalter="Rechenweg mit Einheiten, Steigung m, Ergebnis für n"}
@@ -141,7 +141,7 @@ Rundet nicht zu früh: \(n - 1\) ist sehr klein. Gebt \(n\) deshalb mit mindeste
 :::
 
 :::lehrkraft
-Erwartung (Hintergrund Aufbau): Bei \(\lambda = 532\,\text{nm}\) etwa 5 Wechsel pro 200 mbar, also \(m \approx 0{,}025\) pro mbar; bei \(\lambda = 632{,}8\,\text{nm}\) entsprechend weniger Wechsel, \(m \approx 0{,}021\) pro mbar. Der erwartete Wert hängt vom gemessenen Außendruck \(p_0\) ab, denn \(n_{Luft} - 1\) ist proportional zum Druck: Bei Normaldruck (1013 mbar) ergibt sich \(n_{Luft} \approx 1{,}00027\), nahe dem Literaturwert 1,000292; bei niedrigerem Außendruck etwas weniger.
+Erwartung (Hintergrund Aufbau): Bei \(\lambda = 532\,\text{nm}\) etwa 5 Wechsel pro 200 mbar, also \(m \approx 0{,}025\) pro mbar; bei \(\lambda = 632\,\text{nm}\) entsprechend weniger Wechsel, \(m \approx 0{,}021\) pro mbar (gerechnet: \(0{,}025 \cdot 532 / 632 \approx 0{,}021\), nicht gemessen). Der erwartete Wert hängt vom gemessenen Außendruck \(p_0\) ab, denn \(n_{Luft} - 1\) ist proportional zum Druck: Bei Normaldruck (1013 mbar) ergibt sich \(n_{Luft} \approx 1{,}00027\), nahe dem Literaturwert 1,000292; bei niedrigerem Außendruck etwas weniger.
 :::
 
 ### Vergleich mit dem Literaturwert und mögliche Ursachen für Abweichungen {.frei sperrt #br-vgl}
