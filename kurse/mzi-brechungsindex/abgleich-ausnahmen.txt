@@ -1,0 +1,56 @@
+# Sätze der Quelle "MZI Kurs Test v3/Inhalte" (vorher "MZI Kurs Test/Inhalte"), die der Abgleich nur wegen der Markdown-Schreibweise nicht findet.
+# Kurs mzi-brechungsindex: Kopie der Ausnahmen des Kurses mzi (Kapitel 1–4 und 6–8 unverändert übernommen), ergänzt um das Kapitel Brechungsindex (unten).
+# Format: "Datei: Abschnitt | Satzanfang" (mindestens 20 Zeichen), optional " # Grund".
+3-aufbau: Anleitung | Ersteinstellung der Justierhilfe # Bildunterschrift: steht als alt-Text der Abbildung, nicht als sichtbarer Text
+3-aufbau: Anleitung | Justierhilfe am anderen Ende der Platte # Bildunterschrift: steht als alt-Text der Abbildung
+3-aufbau: Anleitung | Ausrichtung des zweiten Strahlteilers # Bildunterschrift: steht als alt-Text der Abbildung
+3-aufbau: Anleitung | Sie werden verändert, um den Strahl auf zwei # Satz enthält <u>und</u>; im Kurs steht derselbe Wortlaut mit Unterstreichung
+# Sicherung, Fußzeilen und Bedienung (Kapitel 5-9): Plattformfunktionen ersetzen diese Texte.
+8-sicherung: Einleitung # Sicherung läuft über die Engine-Seite (Ergebnis als PDF/Abholcode) und die Stopp-Karten, nicht über eigenen Text
+8-sicherung: Zwischenstand # Engine-Funktion Abholcode ersetzt die Zwischenstand-Datei
+8-sicherung: Willkommen # Engine-Dialog beim Wiederöffnen
+8-sicherung: Neue Gruppe # Engine-Funktion Zurücksetzen („Neue Gruppe“)
+9-hintergrund: Fußzeile # Fußzeile der Engine-Seite
+10-hintergrund-aufbau: Fußzeile # Fußzeile der Engine-Seite
+9-hintergrund: Hintergrund | Die Seiten werden nacheinander freigeschaltet. # Bedienungsabsatz auf die Plattform umgeschrieben (Betreuungsmodus statt #lehrkraft)
+9-hintergrund: Hintergrund | Mit #lehrkraft am Ende der Adresse # Bedienungsabsatz auf die Plattform umgeschrieben
+9-hintergrund: Hintergrund | html#lehrkraft) sind alle Seiten # Bedienungsabsatz auf die Plattform umgeschrieben
+9-hintergrund: Hintergrund | Alle Eingaben und Messungen bleiben im Browser # Bedienungsabsatz auf die Plattform umgeschrieben (Abholcode, Neue Gruppe)
+# v3 (29.11.2026)
+3-aufbau: Liste | Schirm mit Fuß 1 × Powerbank # Bildbeschreibungen der Bauteilfotos: stehen im Kurs als alt-Text der Bilder in der Materialliste
+3-aufbau: Liste | Laser mit Powerbank und Kabel # Bildbeschreibungen der Bauteilfotos: stehen im Kurs als alt-Text der Bilder in der Materialliste
+6-quantenradierer: Merksatz Komplementarität | Dies wird sichtbar im Kontrast # Tippfehler der Quelle „Interferenzsmusters“; im Kurs „Interferenzmusters“
+
+# Kurs mzi-brechungsindex (30.11.2026), Quelle „MZI Kurs mit Brechungsindex und QR/Inhalte“, Kapitel Brechungsindex.
+# Formeln stehen im Kurs als \( … \) bzw. \[ … \] und werden als Grafik gesetzt; der Abgleich findet die Sätze deshalb nicht. Wortlaut außerhalb der Formeln geprüft: gleich.
+11-brechungsindex: Medium Info | Im Vakuum breitet sich Licht mit der Lichtges # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Die optische Dichte wird durch den Brechungsi # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Im Vakuum gilt $n = 1$, in jedem Medium ist $ # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Für Wasser ist $n \approx 1,33$, für Plexigla # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Beim Übergang in ein Medium bleibt die Freque # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Wegen $c = \lambda \cdot f$ verringert sich d # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Eine Strecke $L$ im Medium enthält damit $n$- # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Für die Phasendifferenz der Teilwellen ist de # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Medium Info | Luft hat bei Normalbedingungen den Brechungsi # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Kontrolle Brechungsindex | Welche Größe gibt der Brechungsindex $n$ eine # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Kontrolle Brechungsindex | Vergleicht mit der Definition $n = \frac{c_0} # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Messprinzip Info | Ein vollständiger Wechsel entspricht einer Än # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Messprinzip Info | Gemessen werden also zwei Größen: die Anzahl # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Kontrolle Halber Wechsel | Ein vollständiger Wechsel dunkel – hell – dun # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Messung Aufgabe | Protokolliert für jeden Messpunkt die Druckän # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Messung Aufgabe | Weitere Zeilen erhaltet ihr über „+ Zeile“. # Knopf heißt auf der Plattform „Zeile hinzufügen“; Satz entsprechend angepasst
+11-brechungsindex: Diagramm Aufgabe | Das Diagramm zeigt $\Delta N$ in Abhängigkeit # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Diagramm Aufgabe | Wählt nacheinander verschiedene Fit-Funktione # Fit-Funktionen werden im Taschenrechner des iPads gewählt (Moritz 30.11.): „Wählt dort nacheinander …“
+11-brechungsindex: Diagramm Aufgabe | Ermittelt die Fit-Funktion, die den Zusammenh # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Ergebnis Einleitung | Aus der Steigung $m = \frac{\Delta N}{\Delta # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Ergebnis Einleitung | Dazu werden außerdem der Außendruck $p_0$, di # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Ergebnis Einleitung | $$n_{Luft} = 1 + \frac{\Delta N}{\Delta p} \c # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Herleitung | Für kleine Druckänderungen ist $n_{Luft} - 1$ # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Herleitung | Wird der Druck gegenüber dem Außendruck $p_0$ # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Herleitung | $$\frac{\Delta n}{n_{Luft} - 1} = \frac{\Delt # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Herleitung | Die optische Weglänge im Arm mit der Küvette # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Herleitung | $$\Delta N \cdot \lambda = \Delta n \cdot L$$ # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Herleitung | Einsetzen und Auflösen nach $n_{Luft}$ ergibt # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Herleitung | Hinweis: $\lambda$, $L$ und $p_0$ müssen in z # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich
+11-brechungsindex: Ergebnis Aufgabe | Gebt euren Rechenweg mit Einheiten an und tra # ohne Eingabefelder (Moritz 30.11.): „notiert die Steigung und euer Ergebnis“
+11-brechungsindex: Ergebnis Vergleich | Vergleicht euren Messwert mit dem Literaturwe # Formel als Grafik (Plattform-Schreibweise \( … \)), Text sonst wörtlich

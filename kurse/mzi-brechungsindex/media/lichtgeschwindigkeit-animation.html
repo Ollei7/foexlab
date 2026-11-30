@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Licht im Medium – Interaktive Animation</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#fff; --ink:#1b1f24; --muted:#5b6672;
+    --medium:#2e7d32; --medium-bg:#c8e6c9; --vacuum:#1b1f24;
+    --dot-vac:#1b1f24; --dot-med:#2e7d32; --accent:#1769aa; --accent-2:#e65100;
+    --border:#d9dde3; --radius:10px; --laser:#1fa43a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14171c; --panel:#1c2026; --ink:#e8ecf1; --muted:#9aa4af;
+      --medium:#7fd389; --medium-bg:#1f3b22; --vacuum:#e8ecf1;
+      --dot-vac:#e8ecf1; --dot-med:#7fd389; --accent:#58a6ff; --accent-2:#ffab40;
+      --border:#2a3038; --laser:#4cd964;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+  .wrap{max-width:860px;margin:1em auto;padding:0 16px}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+  h2{margin:0 0 .5em;font-size:1.15em}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .row label{font-weight:600}
+  select,input[type=number],input[type=range]{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:4px 8px}
+  input[type=range]{flex:1;min-width:160px;accent-color:var(--accent);padding:0}
+  input[type=number]{width:6em}
+  .val{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;min-width:4em}
+  button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+  button.sec{background:transparent;color:var(--ink);border:1px solid var(--border)}
+  button.mode.active{background:var(--accent);color:#fff}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tabs button{background:var(--panel);color:var(--ink);border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;padding:8px 14px}
+  .tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  svg{display:block;width:100%;height:auto;border-radius:var(--radius)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.9em;color:var(--muted);margin-top:8px}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:5px}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;font-size:.92em}
+  .readout div{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+  .readout b{color:var(--accent)}
+  .view{display:none}
+  .view.active{display:block}
+  .hint{font-size:.88em;color:var(--muted);margin-top:6px}
+  .macro-wrap{position:relative}
+  #matBlock3d{cursor:zoom-in}
+  #matBlock3d:hover rect, #matBlock3d:hover polygon{filter:brightness(1.08)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--border);font-size:.85em;color:var(--muted);margin-left:6px}
+  .mat-info{font-size:.9em;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Material + n controls -->
+  <div class="panel">
+    <h2>Material wählen</h2>
+    <div class="row">
+      <label for="mat">Material</label>
+      <select id="mat"></select>
+      <span class="pill" id="matPill">n ≈ 1.00</span>
+    </div>
+    <div class="row">
+      <label for="n">Brechungsindex n</label>
+      <input id="n" type="range" min="1" max="2.6" step="0.001" value="1.333">
+      <input id="nNum" type="number" min="1" max="2.6" step="0.001" value="1.333">
+    </div>
+  </div>
+
+
+  <!-- VIEW 1: Macroscopic (optical bench, 3/4 oblique view) -->
+  <section class="view active" id="view-macro">
+    <div class="panel macro-wrap">
+      <h2>Laser trifft auf <span id="macroMat">Wasser</span></h2>
+      <svg viewBox="0 0 860 380" id="macroSvg" aria-label="Optischer Aufbau">
+        <defs>
+          <!-- Laser body gradient (cylinder shading) -->
+          <linearGradient id="laserGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0"   stop-color="#3a3f47"/>
+            <stop offset="0.45" stop-color="#8a9099"/>
+            <stop offset="1"   stop-color="#2a2d32"/>
+          </linearGradient>
+          <linearGradient id="laserCapGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1b1e22"/>
+            <stop offset="1" stop-color="#4b5059"/>
+          </linearGradient>
+          <linearGradient id="postGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1f2328"/>
+            <stop offset="0.5" stop-color="#5b616a"/>
+            <stop offset="1" stop-color="#1f2328"/>
+          </linearGradient>
+          <linearGradient id="benchGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a4f58"/>
+            <stop offset="1" stop-color="#2a2d33"/>
+          </linearGradient>
+          <linearGradient id="benchTopGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6c727c"/>
+            <stop offset="1" stop-color="#4a4f58"/>
+          </linearGradient>
+          <radialGradient id="apertureGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0"   stop-color="var(--laser)" stop-opacity="1"/>
+            <stop offset="0.5" stop-color="var(--laser)" stop-opacity="0.5"/>
+            <stop offset="1"   stop-color="var(--laser)" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Glass gradients, will have tint multiplied via filter in JS -->
+          <linearGradient id="glassFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0"   stop-color="#ffffff" stop-opacity="0.55"/>
+            <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.15"/>
+            <stop offset="1"   stop-color="#ffffff" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Optical bench (back parallelogram top + front rectangle) -->
+        <polygon points="20,330 840,330 862,310 42,310" fill="url(#benchTopGrad)" stroke="#111" stroke-width="0.6"/>
+        <rect x="20" y="330" width="820" height="26" fill="url(#benchGrad)" stroke="#111" stroke-width="0.6"/>
+        <!-- Bench hole pattern -->
+        <g id="benchHoles" opacity="0.55"></g>
+
+        <!-- ========== LASER MODULE ========== -->
+        <!-- Base plate on bench -->
+        <polygon points="80,325 200,325 208,315 88,315" fill="#2a2d33" stroke="#111"/>
+        <rect x="80" y="325" width="120" height="10" fill="#1a1c20" stroke="#111"/>
+        <!-- Post -->
+        <rect x="132" y="235" width="16" height="92" fill="url(#postGrad)" stroke="#111" stroke-width="0.6"/>
+        <!-- Clamp collar around cylinder -->
+        <rect x="124" y="222" width="32" height="18" rx="2" fill="#2a2d33" stroke="#111"/>
+        <!-- Laser cylinder body -->
+        <rect x="60" y="195" width="160" height="50" rx="6" fill="url(#laserGrad)" stroke="#111"/>
+        <!-- Back cap (left end, slightly darker ellipse) -->
+        <ellipse cx="60" cy="220" rx="5" ry="25" fill="#1a1c20" stroke="#111"/>
+        <!-- Front cap (right end) -->
+        <ellipse cx="220" cy="220" rx="5" ry="25" fill="url(#laserCapGrad)" stroke="#111"/>
+        <!-- Label on body -->
+        <text x="140" y="223" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" letter-spacing="2">LASER 532 nm</text>
+        <!-- Aperture tube -->
+        <rect x="222" y="212" width="18" height="16" rx="2" fill="#15171a" stroke="#111"/>
+        <!-- Aperture lens (beam origin) -->
+        <circle cx="240" cy="220" r="5" fill="#1b1f24" stroke="#555"/>
+        <!-- Aperture glow -->
+
+        <!-- Beam wave (continuous sinusoid across vac → medium → out) -->
+        <path id="beamWaveGlow" fill="none" stroke="var(--laser)" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+        <path id="beamWave" fill="none" stroke="var(--laser)" stroke-width="2.4" stroke-linecap="round"/>
+
+        <!-- ========== CUVETTE / MATERIAL HOLDER ========== -->
+        <!-- Base plate -->
+        <polygon points="430,325 620,325 628,315 438,315" fill="#2a2d33" stroke="#111"/>
+        <rect x="430" y="325" width="190" height="10" fill="#1a1c20" stroke="#111"/>
+        <!-- Two clamp posts -->
+        <rect x="438" y="140" width="10" height="185" fill="url(#postGrad)" stroke="#111" stroke-width="0.6"/>
+        <rect x="602" y="140" width="10" height="185" fill="url(#postGrad)" stroke="#111" stroke-width="0.6"/>
+        <!-- Top crossbar -->
+        <rect x="430" y="132" width="190" height="12" fill="#2a2d33" stroke="#111"/>
+
+        <!-- Glass block – top face (parallelogram) + front face -->
+        <g id="matBlock3d" tabindex="0" role="button"
+           aria-label="Klickt, um die Welle im Detail und das Material von innen zu sehen">
+          <!-- Top face -->
+          <polygon id="matTop"
+            points="452,150 598,150 612,138 466,138"
+            stroke="#333" stroke-width="0.8"/>
+          <!-- Front face (the "glass pane") -->
+          <rect id="matFront" x="452" y="150" width="146" height="170"
+            stroke="#333" stroke-width="1.2"/>
+          <!-- Glass highlight -->
+          <rect x="452" y="150" width="146" height="170" fill="url(#glassFront)" pointer-events="none"/>
+          <!-- Specular streak -->
+          <line x1="470" y1="162" x2="580" y2="162" stroke="#fff" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" pointer-events="none"/>
+        </g>
+
+        <!-- Labels -->
+        <text id="matLabel3d" x="525" y="125" text-anchor="middle"
+              fill="currentColor" font-size="15" font-weight="700">Wasser</text>
+        <text x="140" y="188" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.7">c₀</text>
+        <text x="525" y="340" text-anchor="middle" fill="#cfd3d9" font-size="10" opacity="0.85">Küvette / Materialblock</text>
+
+        <!-- foeXlab 30.11.2026: Vergleichsmarke „ohne Material“ für die Wellenfront -->
+        <g id="refFront" style="display:none">
+          <line id="refLine" x1="0" y1="150" x2="0" y2="290" stroke="#f39200" stroke-width="4" stroke-dasharray="10 6"/>
+          <rect id="refBg" x="0" y="122" width="110" height="22" rx="4" fill="#f39200"/><text id="refText" x="0" y="138" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">ohne Material</text>
+        </g>
+
+      </svg>
+      <div style="margin:10px 0"><button id="frontBtn">Wellenfront starten</button> <span style="font-size:13px;opacity:.8">Der Laser wird neu eingeschaltet. Die gestrichelte Linie zeigt, wo die Wellenfront ohne Material wäre.</span></div>
+      <div class="hint">Aus der Blende tritt eine Lichtwelle aus. Ein Klick auf die Küvette öffnet die Detailansicht der Welle und den Blick in das Material.</div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: Zoom – Wave + Particle view of the selected material -->
+  <section class="view" id="view-wave">
+    <div class="row" style="margin-bottom:10px">
+      <button class="sec" id="backToMacro">← Zurück zur Makroebene</button>
+    </div>
+    <!-- Panel A: Wave -->
+    <div class="panel">
+      <h2>Die Welle im Detail</h2>
+      <p class="hint" style="margin:0 0 10px">
+        <b>Klickt auf eine der Wellen</b>, um dort einen Punkt zu markieren. Wählt dann, ob der Punkt mit der Welle mitwandert (Phasenpunkt) oder ortsfest bleibt und die Welle durch ihn hindurchläuft (wie ein Mediumteilchen).
+      </p>
+      <div class="row">
+        <label>Markierter Punkt</label>
+        <button id="modeWave"   class="mode active">Wandert mit der Welle</button>
+        <button id="modeStatic" class="mode sec">Bleibt ortsfest</button>
+      </div>
+      <div class="row">
+        <button id="playBtn">Pause</button>
+        <button class="sec" id="resetBtn">Marker löschen</button>
+      </div>
+      <svg viewBox="0 0 780 320" aria-label="Wellenanimation" id="waveSvg" style="cursor:crosshair">
+        <g>
+          <text x="10" y="55" fill="currentColor" font-size="13" font-weight="600">Vakuum</text>
+          <line x1="60" y1="80" x2="760" y2="80" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 4"/>
+          <path id="waveVac" fill="none" stroke="var(--vacuum)" stroke-width="2.2"/>
+          <line id="lotVac" stroke="#9aa4af" stroke-width="1" stroke-dasharray="4 4" style="display:none"/>
+          <circle id="dotVac" r="7" fill="var(--dot-vac)" style="display:none"/>
+        </g>
+        <g>
+          <rect x="60" y="170" width="700" height="120" fill="var(--medium-bg)" rx="6"/>
+          <text x="10" y="195" fill="currentColor" font-size="13" font-weight="600" id="waveMedLabel">Medium</text>
+          <line x1="60" y1="230" x2="760" y2="230" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 4"/>
+          <path id="waveMed" fill="none" stroke="var(--medium)" stroke-width="2.2"/>
+          <line id="lotMed" stroke="#9aa4af" stroke-width="1" stroke-dasharray="4 4" style="display:none"/>
+          <circle id="dotMed" r="7" fill="var(--dot-med)" style="display:none"/>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--vacuum)"></span>Vakuum</span>
+        <span><span class="sw" style="background:var(--medium)"></span>Medium</span>
+      </div>
+    </div>
+    <!-- Panel B: Density/particle view – material only, no vacuum comparison -->
+    <div class="panel">
+      <h2>Blick in <span id="densMat">Wasser</span> hinein</h2>
+      <p class="hint" style="margin:0 0 10px">
+        Hier seht ihr dieselbe Probe wie in der Küvette, nur von „innen": jeder grüne Punkt ist ein
+        Streuzentrum (vereinfacht für die Atom-/Molekülelektronen).
+      </p>
+      <svg viewBox="0 0 820 240" id="densitySvg" aria-label="Teilchenansicht des Materials">
+        <rect id="densBox" x="10" y="20" width="800" height="200" rx="6" fill="var(--medium-bg)" stroke="var(--border)" stroke-width="1.5"/>
+        <g id="particlesMed"></g>
+        <line x1="10" y1="120" x2="810" y2="120" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 5"/>
+        <path id="densWaveGlow" fill="none" stroke="var(--laser)" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+        <path id="densWave"     fill="none" stroke="var(--laser)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  // ----- Materials (n at ~589 nm, Na-D line). base = [H, S, baseLightness] in HSL. -----
+  const MATERIALS = [
+    {key:'vakuum', name:'Vakuum',           n:1.0000, dens:0,     base:[210,30,96], info:'Lichtgeschwindigkeit c₀ = 299 792 458 m/s. Keine Teilchen – keine Verzögerung.'},
+    {key:'luft',   name:'Luft',             n:1.0003, dens:0.0012,base:[190,35,93], info:'Praktisch wie Vakuum – minimale Dichte, minimale Brechung.'},
+    {key:'eis',    name:'Eis',              n:1.31,   dens:0.917, base:[200,80,78], info:'Festes Wasser. n knapp niedriger als flüssiges Wasser wegen geringerer Dichte.'},
+    {key:'wasser', name:'Wasser',           n:1.333,  dens:1.000, base:[205,90,60], info:'Der Klassiker. Deshalb wirken Strohhalme im Glas „geknickt".'},
+    {key:'pmma',   name:'Plexiglas (PMMA)', n:1.491,  dens:1.18,  base:[45,45,78],  info:'Acrylglas – leicht, splitterfrei, Standardmaterial für Schutzscheiben und Optik-Modelle.'},
+    {key:'diamant',name:'Diamant',          n:2.417,  dens:3.51,  base:[200,15,85], info:'Höchster n unter gängigen Transparenten. Funkelt wegen Totalreflexion + Dispersion.'},
+  ];
+  const BY_KEY = Object.fromEntries(MATERIALS.map(m => [m.key, m]));
+
+  // ----- Shared state -----
+  const nSlider = document.getElementById('n');
+  const nNum    = document.getElementById('nNum');
+  const matSel  = document.getElementById('mat');
+  const matPill = document.getElementById('matPill');
+  let n = 1.333;
+  let currentMatKey = 'wasser';
+
+  // Populate material dropdown
+  for (const m of MATERIALS){
+    const o = document.createElement('option');
+    o.value = m.key; o.textContent = m.name;
+    matSel.appendChild(o);
+  }
+  const customOpt = document.createElement('option');
+  customOpt.value = '__custom__'; customOpt.textContent = '— Eigener Wert —';
+  matSel.appendChild(customOpt);
+  matSel.value = 'wasser';
+
+  function setN(newN, {fromSlider=false, fromNum=false, fromMat=false} = {}){
+    n = Math.max(1, Math.min(2.6, +newN || 1));
+    if(!fromSlider) nSlider.value = n;
+    if(!fromNum)    nNum.value    = n.toFixed(3);
+    if(!fromMat){
+      // check if matches a material (tolerance 0.001)
+      const hit = MATERIALS.find(m => Math.abs(m.n - n) < 0.002);
+      if(hit){ matSel.value = hit.key; currentMatKey = hit.key; }
+      else   { matSel.value = '__custom__'; currentMatKey = '__custom__'; }
+    }
+    updateMatDisplay();
+    renderAll();
+  }
+  function setMaterial(key){
+    currentMatKey = key;
+    if(key === '__custom__'){ updateMatDisplay(); return; }
+    const m = BY_KEY[key];
+    setN(m.n, {fromMat:true});
+  }
+  function updateMatDisplay(){
+    const m = BY_KEY[currentMatKey];
+    const label = m ? m.name : 'Eigener Wert';
+    matPill.textContent = 'n = ' + n.toFixed(3);
+    document.getElementById('macroMat').textContent = label;
+    document.getElementById('matLabel3d').textContent = label;
+    document.getElementById('waveMedLabel').textContent = label;
+    document.getElementById('densMat').textContent = label;
+  }
+  nSlider.addEventListener('input', e => setN(e.target.value, {fromSlider:true}));
+  nNum   .addEventListener('input', e => setN(e.target.value, {fromNum:true}));
+  matSel .addEventListener('change', e => setMaterial(e.target.value));
+
+  // ----- Tabs -----
+  const tabBtns = document.querySelectorAll('.tabs button');
+  function showView(v){
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-'+v));
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+
+  // ----- Wave view animation -----
+  const waveVac = document.getElementById('waveVac');
+  const waveMed = document.getElementById('waveMed');
+  const dotVac  = document.getElementById('dotVac');
+  const dotMed  = document.getElementById('dotMed');
+  const playBtn = document.getElementById('playBtn');
+  const resetBtn= document.getElementById('resetBtn');
+  const modeWaveBtn = document.getElementById('modeWave');
+  const modeStaticBtn = document.getElementById('modeStatic');
+
+  const X0 = 60, X1 = 760;
+  const Y_VAC = 80, Y_MED = 230;
+  const AMP = 32;
+  const LAMBDA_VAC = 140;
+  const F_HZ = 0.8;
+  const OMEGA = 2*Math.PI*F_HZ;
+
+  let t = 0, playing = true, mode = 'wave';
+  // Markers: null until user clicks on a wave.
+  // Each marker stores {x0, phase0} where phase0 = k*(x0-X0) - OMEGA*tClick
+  let markerVac = null, markerMed = null;
+  const waveSvg = document.getElementById('waveSvg');
+  const lotVac = document.getElementById('lotVac');
+  const lotMed = document.getElementById('lotMed');
+
+  function kVac(){ return 2*Math.PI/LAMBDA_VAC; }
+  function kMed(){ return kVac()*n; }
+  function cVac(){ return OMEGA/kVac(); }
+  function cMed(){ return OMEGA/kMed(); }
+
+  function buildWave(y, k, phase){
+    const pts = [];
+    for(let x=X0; x<=X1; x+=4){
+      const yy = y - AMP*Math.sin(k*(x-X0) - phase);
+      pts.push((x===X0?'M':'L')+x.toFixed(1)+' '+yy.toFixed(2));
+    }
+    return pts.join(' ');
+  }
+  function renderMarker(m, dotEl, lotEl, y, k, c, phaseNow){
+    if(!m){ dotEl.style.display = 'none'; lotEl.style.display = 'none'; return; }
+    let x, yy;
+    if(mode === 'wave'){
+      // Travels with the wave at phase velocity c; y stays on the wave (sin(phase0) is constant)
+      x = m.x0 + c * (t - m.tClick);
+      const span = X1 - X0;
+      x = X0 + ((x - X0) % span + span) % span;
+      yy = y - AMP*Math.sin(m.phase0);
+      lotEl.style.display = 'none';
+    } else {
+      // Fixed location; wave passes through, y oscillates
+      x = m.x0;
+      yy = y - AMP*Math.sin(k*(x - X0) - phaseNow);
+      lotEl.setAttribute('x1', x.toFixed(2));
+      lotEl.setAttribute('x2', x.toFixed(2));
+      lotEl.setAttribute('y1', (y - AMP - 12).toFixed(1));
+      lotEl.setAttribute('y2', (y + AMP + 12).toFixed(1));
+      lotEl.style.display = '';
+    }
+    dotEl.style.display = '';
+    dotEl.setAttribute('cx', x.toFixed(2));
+    dotEl.setAttribute('cy', yy.toFixed(2));
+  }
+  function renderWave(){
+    const kV = kVac(), kM = kMed();
+    const phaseNow = OMEGA*t;
+    waveVac.setAttribute('d', buildWave(Y_VAC, kV, phaseNow));
+    waveMed.setAttribute('d', buildWave(Y_MED, kM, phaseNow));
+    renderMarker(markerVac, dotVac, lotVac, Y_VAC, kV, cVac(), phaseNow);
+    renderMarker(markerMed, dotMed, lotMed, Y_MED, kM, cMed(), phaseNow);
+  }
+  function setMode(m){
+    mode = m;
+    modeWaveBtn.classList.toggle('active', m === 'wave');
+    modeWaveBtn.classList.toggle('sec',    m !== 'wave');
+    modeStaticBtn.classList.toggle('active', m === 'static');
+    modeStaticBtn.classList.toggle('sec',    m !== 'static');
+    // Re-anchor markers to NOW so switching modes doesn't jump the point
+    if(markerVac){ markerVac.x0 = +dotVac.getAttribute('cx'); markerVac.tClick = t;
+                   markerVac.phase0 = kVac()*(markerVac.x0 - X0) - OMEGA*t; }
+    if(markerMed){ markerMed.x0 = +dotMed.getAttribute('cx'); markerMed.tClick = t;
+                   markerMed.phase0 = kMed()*(markerMed.x0 - X0) - OMEGA*t; }
+  }
+  modeWaveBtn.addEventListener('click', () => setMode('wave'));
+  modeStaticBtn.addEventListener('click', () => setMode('static'));
+  playBtn.addEventListener('click', () => {
+    playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+  });
+  resetBtn.addEventListener('click', () => {
+    markerVac = null; markerMed = null; renderWave();
+  });
+
+  // Click on SVG → place marker on the nearer wave at that x
+  waveSvg.addEventListener('click', e => {
+    const pt = waveSvg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const loc = pt.matrixTransform(waveSvg.getScreenCTM().inverse());
+    const x = Math.max(X0, Math.min(X1, loc.x));
+    // Decide which wave was targeted by vertical proximity
+    const target = Math.abs(loc.y - Y_VAC) < Math.abs(loc.y - Y_MED) ? 'vac' : 'med';
+    const k = (target === 'vac') ? kVac() : kMed();
+    const phase0 = k*(x - X0) - OMEGA*t;
+    const marker = { x0: x, phase0, tClick: t };
+    if(target === 'vac') markerVac = marker; else markerMed = marker;
+    renderWave();
+  });
+
+  // ----- Macroscopic view (optical bench, 2D with oblique top-face hints) -----
+  // Screen-space coordinates. Beam runs horizontally at y = BEAM_Y.
+  const APERTURE_X = 240;        // beam origin (aperture center)
+  const BEAM_Y     = 220;
+  const MAT_LEFT   = 452;        // glass block front-left x
+  const MAT_RIGHT  = 598;        // glass block front-right x
+  const EXIT_X     = 820;        // beam end
+  const BEAM_LAMBDA = 36;        // vacuum wavelength of the macroscopic beam (px)
+  const BEAM_AMP    = 9;         // vertical amplitude of the beam wave (px)
+  const BEAM_FREQ   = 1.1;       // Hz, visible oscillation frequency
+  const BEAM_OMEGA  = 2*Math.PI*BEAM_FREQ;
+
+  const matBlock   = document.getElementById('matBlock3d');
+  const matFrontEl = document.getElementById('matFront');
+  const matTopEl   = document.getElementById('matTop');
+  const beamWave     = document.getElementById('beamWave');
+  const beamWaveGlow = document.getElementById('beamWaveGlow');
+  const benchHoles = document.getElementById('benchHoles');
+
+  // Build a simple hole pattern on the optical bench
+  (function buildHoles(){
+    let h = '';
+    for(let x=60; x<=820; x+=40){
+      h += `<circle cx="${x}" cy="343" r="2" fill="#0a0b0d"/>`;
+    }
+    benchHoles.innerHTML = h;
+  })();
+
+  function matStyle(){
+    const m = BY_KEY[currentMatKey] || BY_KEY.wasser;
+    if(!m){
+      return {color:'#b0bec5', alpha:0.25};
+    }
+    const [h, s, baseL] = m.base;
+    // Darken lightness and raise alpha with density → denser material looks tinted darker
+    const L = Math.max(42, baseL - Math.min(32, m.dens*9));
+    const alpha = Math.min(0.55, 0.12 + m.dens*0.11);
+    return {color:`hsl(${h}, ${s}%, ${L}%)`, alpha};
+  }
+
+  function renderMaterial(){
+    const {color, alpha} = matStyle();
+    matFrontEl.setAttribute('fill', color);
+    matFrontEl.setAttribute('fill-opacity', alpha.toFixed(2));
+    matTopEl.setAttribute('fill', color);
+    matTopEl.setAttribute('fill-opacity', (alpha*0.9 + 0.05).toFixed(2));
+  }
+
+  function renderBeamWave(){
+    // Continuous sinusoid from aperture → exit. Frequency is fixed;
+    // wavenumber k = k0 outside the material, k0*n inside.
+    // Phase at x is the path-integrated k·dx, minus ω·t for the travelling wave.
+    const k0 = 2*Math.PI/BEAM_LAMBDA;
+    const tSec = performance.now()/1000;
+    const phi0 = BEAM_OMEGA * tSec;
+    const phaseAt = x => {
+      if(x <= MAT_LEFT)  return k0 * (x - APERTURE_X);
+      if(x <= MAT_RIGHT) return k0 * (MAT_LEFT - APERTURE_X) + k0*n*(x - MAT_LEFT);
+      return k0 * (MAT_LEFT - APERTURE_X) + k0*n*(MAT_RIGHT - MAT_LEFT) + k0*(x - MAT_RIGHT);
+    };
+    // foeXlab 30.11.2026: Wellenfront. Ohne Front ist die Welle im Dauerbetrieb; dann sieht man nur die kürzere Wellenlänge,
+    // die geringere Geschwindigkeit aber kaum. Mit Front: Welle nur bis xf zeichnen, xf aus phaseAt(xf) = ω·(t − tStart).
+    let xEnd = EXIT_X;
+    const ref = document.getElementById('refFront');
+    if (frontStart !== null) {
+      const s0 = BEAM_OMEGA * (tSec - frontStart) / k0;          // zurückgelegte Strecke ohne Material (px)
+      const w = MAT_RIGHT - MAT_LEFT, xv = APERTURE_X + s0;
+      xEnd = xv <= MAT_LEFT ? xv : xv <= MAT_LEFT + n * w ? MAT_LEFT + (xv - MAT_LEFT) / n : xv - (n - 1) * w;
+      if (xEnd > EXIT_X) xEnd = EXIT_X;
+      if (xv <= EXIT_X) { ref.style.display = ''; for (const id of ['refLine']) { const el = document.getElementById(id); el.setAttribute('x1', xv.toFixed(1)); el.setAttribute('x2', xv.toFixed(1)); } document.getElementById('refText').setAttribute('x', xv.toFixed(1)); document.getElementById('refBg').setAttribute('x', (xv - 55).toFixed(1)); }
+      if (xv > EXIT_X + 400) { frontStart = null; ref.style.display = 'none'; }
+    } else ref.style.display = 'none';
+    const pts = [];
+    const step = 1.5;
+    if (xEnd < APERTURE_X + step) { beamWave.setAttribute('d', ''); beamWaveGlow.setAttribute('d', ''); return; }
+    for(let x = APERTURE_X; x <= xEnd; x += step){
+      const y = BEAM_Y - BEAM_AMP * Math.sin(phaseAt(x) - phi0);
+      pts.push((x === APERTURE_X ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(2));
+    }
+    const d = pts.join(' ');
+    beamWave.setAttribute('d', d);
+    beamWaveGlow.setAttribute('d', d);
+  }
+
+  function renderMacro(){ renderBeamWave(); }
+  let frontStart = null;
+  document.getElementById('frontBtn').addEventListener('click', () => { frontStart = performance.now() / 1000; });
+
+  // Lens-click on the material block → zoom into the micro view
+  matBlock.addEventListener('click', () => showView('wave'));
+  matBlock.addEventListener('keydown', e => {
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showView('wave'); }
+  });
+  // Back button in the micro view
+  document.getElementById('backToMacro').addEventListener('click', () => showView('macro'));
+
+  // ----- Density / particle view (single material) -----
+  const particlesMed = document.getElementById('particlesMed');
+  const densWave     = document.getElementById('densWave');
+  const densWaveGlow = document.getElementById('densWaveGlow');
+  const densBox      = document.getElementById('densBox');
+
+  function seeded(seed){
+    let s = seed>>>0;
+    return () => (s = (s*1664525 + 1013904223)>>>0) / 2**32;
+  }
+  function renderParticles(){
+    // Scale particle count with density (schematic). Diamond (3.51) is the ceiling.
+    const m = BY_KEY[currentMatKey] || BY_KEY.wasser;
+    const dens = m ? m.dens : Math.max(0, n-1);
+    const nParticles = Math.round(Math.min(360, dens*85));
+    // Tint the box with the material color so it matches the cuvette look
+    const {color, alpha} = matStyle();
+    densBox.setAttribute('fill', color);
+    densBox.setAttribute('fill-opacity', (alpha*0.6 + 0.08).toFixed(2));
+    const rand = seeded(Math.round(dens*1000)+17);
+    const x0=15, y0=25, w=790, h=190;
+    let html = '';
+    for(let i=0;i<nParticles;i++){
+      const px = x0 + rand()*w;
+      const py = y0 + rand()*h;
+      const r = 2.2 + rand()*1.4;
+      html += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="#2e7d32" fill-opacity="0.65"/>`;
+    }
+    particlesMed.innerHTML = html;
+  }
+  function renderDensityWave(){
+    // Continuous wave through the medium. Frequency is fixed,
+    // wavenumber scales with n → shorter λ and slower phase velocity (c = c₀/n).
+    const k0    = 2*Math.PI/70;         // base vacuum wavelength 70 px
+    const OMG   = 2*Math.PI*0.7;        // visible frequency
+    const k     = k0 * n;
+    const amp   = 22;
+    const cy    = 120;
+    const tSec  = performance.now()/1000;
+    const phi   = OMG * tSec;
+    const pts = [];
+    for(let x=10; x<=810; x+=2){
+      const y = cy - amp*Math.sin(k*(x-10) - phi);
+      pts.push((x===10?'M':'L') + x + ' ' + y.toFixed(1));
+    }
+    const d = pts.join(' ');
+    densWave.setAttribute('d', d);
+    densWaveGlow.setAttribute('d', d);
+  }
+
+  // ----- Main render loop -----
+  let last = performance.now();
+  function renderAll(){ renderWave(); renderParticles(); renderMaterial(); }
+  function loop(now){
+    const dt = (now-last)/1000; last = now;
+    if(playing){ t += dt; }
+    renderWave();
+    renderMacro();
+    renderDensityWave();
+    requestAnimationFrame(loop);
+  }
+
+  // Init
+  setMaterial('wasser');
+  renderAll();
+  requestAnimationFrame(loop);
+})();
+
+// Post page height to parent so an embedding iframe can auto-resize.
+(() => {
+  if (window.parent === window) return;
+  const send = () => {
+    const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    window.parent.postMessage({type:'brechAnimHeight', h}, '*');
+  };
+  new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', () => setTimeout(send, 50));
+})();
+</script>
+</body>
+</html>
+
