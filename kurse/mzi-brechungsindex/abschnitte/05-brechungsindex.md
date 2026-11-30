@@ -10,12 +10,14 @@ grund: "Öffnet sich nach der Seite „Gangunterschied“ in Kapitel 4."
 
 Kleine Gangunterschiede verändern die Interferenzmuster. Ein Gangunterschied entsteht nicht nur, wenn ein Arm länger ist als der andere. Er entsteht auch, wenn das Licht in einem Arm durch ein anderes Medium läuft. In diesem Kapitel nutzt ihr das, um den Brechungsindex von Luft zu bestimmen.
 
-### Beobachtung: Licht im Medium {.frei sperrt #br-anim platzhalter="Im Material …, gleich bleibt …"}
+### Animation: Licht im Medium {.werkzeug name="animation" #br-anim-zeigen}
 
-<!-- Die Animation öffnet sich über den Link in einem Fenster über der Seite (so zeigt die Plattform HTML-Dateien); in der Quelle war sie eingebettet. -->
+<!-- 30.11. (Moritz): Die Animation steht direkt unter dem Aufgabentext wie in der Quelle. Das Werkzeug „animation“ ersetzt den Link durch die eingebettete Datei; der Link bleibt im Text, damit der Bau die Datei mitkopiert. Die Antwort steht im Feld darunter (ID #br-anim unverändert). -->
 Wählt in der Animation zunächst Wasser als Medium aus. Beschreibt die Ausbreitung des Lichts im Vergleich zum Vakuum mit der Marke „ohne Material“. Wählt anschließend nacheinander mindestens drei verschiedene Materialien und startet jeweils die Wellenfront. Vergleicht die Ausbreitung erneut im Material mit der Marke „ohne Material“.
 
 [Animation „Licht im Medium“ öffnen](media/lichtgeschwindigkeit-animation.html)
+
+### Beobachtung: Licht im Medium {.frei sperrt #br-anim platzhalter="Im Material …, gleich bleibt …"}
 
 ### Brechungsindex Info {.info}
 
@@ -99,7 +101,7 @@ x = dp, y = dN, ausgleich = keiner
 ### Gewählte Fit-Funktion und Begründung {.frei sperrt #br-beurteil platzhalter="Wir wählen …, weil …"}
 
 <!-- Quelle: Auswahl der Fit-Funktion in der Lernumgebung. Hier im Taschenrechner des iPads (Moritz, 30.11.); Text entsprechend angepasst. -->
-Das Diagramm zeigt \(\Delta N\) in Abhängigkeit von \(\Delta p\). Übertragt eure Messwerte in den Taschenrechner auf eurem iPad. Wählt dort nacheinander verschiedene Fit-Funktionen aus. Ermittelt die Fit-Funktion, die den Zusammenhang zwischen \(\Delta N\) und \(\Delta p\) am besten beschreibt, und begründet eure Entscheidung mithilfe des Diagramms und des Bestimmtheitsmaßes \(R^2\). Notiert die Gleichung eurer Fit-Funktion mit ihren Parametern.
+Das Diagramm zeigt \(\Delta N\) in Abhängigkeit von \(\Delta p\). Übertragt eure Messwerte in den Taschenrechner auf eurem iPad (z. B. GeoGebra oder CAS). Wählt dort nacheinander verschiedene Fit-Funktionen aus. Ermittelt die Fit-Funktion, die den Zusammenhang zwischen \(\Delta N\) und \(\Delta p\) am besten beschreibt, und begründet eure Entscheidung mithilfe des Diagramms und des Bestimmtheitsmaßes \(R^2\). Notiert die Gleichung eurer Fit-Funktion mit ihren Parametern.
 
 ## Brechungsindex berechnen {#b-erg}
 
@@ -121,10 +123,15 @@ Einsetzen und Auflösen nach \(n_{Luft}\) ergibt die Gleichung oben.
 Hinweis: \(\lambda\), \(L\) und \(p_0\) müssen in zueinander passenden Einheiten eingesetzt werden.
 :::
 
+### Angaben zu eurem Aufbau {.werkzeug name="angaben" laenge="5 cm" sperrt #br-angaben}
+
+<!-- 30.11. (Moritz): Die Gruppen wählen die Wellenlänge ihres Lasers selbst (532 nm grün oder 632,8 nm rot, Helium-Neon) und messen den Außendruck p₀ im Labor; L = 5 cm bleibt fest. Vorher stand im Text λ = 532 nm und p₀ = 1013 mbar. -->
+Wählt die Wellenlänge eures Lasers aus. Messt den Außendruck \(p_0\) im Labor und tragt ihn in mbar ein.
+
 ### Rechenweg und Ergebnis {.frei sperrt #br-rechnung platzhalter="Rechenweg mit Einheiten, Steigung m, Ergebnis für n"}
 
-<!-- Quelle: Eingabefelder λ, L, p₀ (vorbelegt 532 nm, 5 cm, 1013 mbar), Steigung und Ergebnis mit automatischer Prüfung. Hier Freitext ohne Prüfung (Moritz, 30.11.); die Angaben stehen im Text, die Prüfhinweise der Quelle als Tipps. -->
-Überprüft die Angaben zu eurem Aufbau: Wellenlänge \(\lambda = 532\,\text{nm}\), Länge der Küvette \(L = 5\,\text{cm}\), Außendruck \(p_0 = 1013\,\text{mbar}\). Berechnet den Brechungsindex von Luft mit der Steigung eurer Fit-Funktion. Gebt euren Rechenweg mit Einheiten an und notiert die Steigung und euer Ergebnis.
+<!-- Quelle: Eingabefelder λ, L, p₀ (vorbelegt 532 nm, 5 cm, 1013 mbar), Steigung und Ergebnis mit automatischer Prüfung. Hier Freitext ohne Prüfung (Moritz, 30.11.); die Prüfhinweise der Quelle als Tipps. λ und p₀ stehen seit 30.11. im Feld „Angaben zu eurem Aufbau“. -->
+Berechnet den Brechungsindex von Luft mit der Steigung eurer Fit-Funktion und euren Angaben zum Aufbau. Gebt euren Rechenweg mit Einheiten an und notiert die Steigung und euer Ergebnis.
 
 :::tipp
 Prüft die Einheiten: \(\lambda\) und \(L\) müssen in derselben Einheit stehen, und \(p_0\) muss in derselben Einheit stehen wie \(\Delta p\) in der Steigung.
@@ -134,7 +141,7 @@ Rundet nicht zu früh: \(n - 1\) ist sehr klein. Gebt \(n\) deshalb mit mindeste
 :::
 
 :::lehrkraft
-Erwartung (Hintergrund Aufbau): etwa 5 Wechsel pro 200 mbar, also \(m \approx 0{,}025\) pro mbar; damit \(n_{Luft} \approx 1{,}00027\), nahe dem Literaturwert 1,000292.
+Erwartung (Hintergrund Aufbau): Bei \(\lambda = 532\,\text{nm}\) etwa 5 Wechsel pro 200 mbar, also \(m \approx 0{,}025\) pro mbar; bei \(\lambda = 632{,}8\,\text{nm}\) entsprechend weniger Wechsel, \(m \approx 0{,}021\) pro mbar. Der erwartete Wert hängt vom gemessenen Außendruck \(p_0\) ab, denn \(n_{Luft} - 1\) ist proportional zum Druck: Bei Normaldruck (1013 mbar) ergibt sich \(n_{Luft} \approx 1{,}00027\), nahe dem Literaturwert 1,000292; bei niedrigerem Außendruck etwas weniger.
 :::
 
 ### Vergleich mit dem Literaturwert und mögliche Ursachen für Abweichungen {.frei sperrt #br-vgl}
