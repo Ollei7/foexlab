@@ -81,6 +81,10 @@ Quelle: „MZI Kurs Test v3“ (`Inhalte/` und `Technik/`), Stand 29.11.2026; ve
 - Tippfehler der Quelle „Schimbild“ ist im Kurs zu „Schirmbild“ korrigiert; „Interferenzsmusters“ steht in der Quelle wieder, im Kurs bleibt „Interferenzmusters“ (beide in `abgleich-ausnahmen.txt`).
 - Gespeicherte Eingaben in weggefallenen oder verschobenen Feldern (`a1-pred`, `a1-why`, `a1-mess`, `a1-abgl`, Kontrollen, `pd`, `a3-int`, `qr-rad`, `zus-k1` in `k1-phase`, `a2-abgl`/`a3-abgl` als Freitext) erscheinen nicht mehr.
 
+## Stand 30.11.2026
+
+- 30.11.: Materialliste: Name neben dem Haken, Foto darunter, einheitlich 130 px breit.
+
 ## Noch zu prüfen
 
 - **Phasensprünge Info:** Der Text ist ein Entwurf von Claude nach NUN-AB 01 (Kommentar „Entwurf von Claude … bitte prüfen“ im Markdown) und wurde unverändert übernommen.
