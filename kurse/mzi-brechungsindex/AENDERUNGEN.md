@@ -13,7 +13,7 @@
 
 ## Abweichungen von der Quelle im Kapitel Brechungsindex
 
-- **Animation:** In der Quelle ist sie in die Seite eingebettet. Auf der Plattform öffnet sie sich über den Link „Animation „Licht im Medium“ öffnen“ in einem Fenster über der Seite. Die Datei liegt in `media/` und läuft ohne Internet.
+- **Animation:** Wie in der Quelle direkt in die Seite eingebettet (seit 30.11. über das Werkzeug `animation`; vorher Link mit Fenster). Die Datei liegt in `media/` und läuft ohne Internet.
 - **Formeln:** In der Quelle `$…$` und `$$…$$`, im Kurs `\( … \)` und `\[ … \]` (Schreibweise der Plattform, beim Bauen als Grafik gesetzt). Dezimalkomma in Formeln als `{,}`.
 - **Kontrolle „Muster vertauscht“:** in der Quellvorlage vorgesehen, aber ohne Text. Entfällt (Moritz, 30.11.).
 - **Fit-Funktion (Moritz, 30.11.):** Die Quelle bietet in der Lernumgebung eine Auswahl von sechs Fit-Funktionen mit Kurve, Parametern und R². Im Kurs gibt es nur die Messtabelle (Δp, ΔN, berechnete Spalte ΔN/Δp) mit Diagramm der Messpunkte. Die Gruppen übertragen die Werte in den Taschenrechner ihres iPads und bestimmen dort Fit-Funktion und R². Aufgabentext entsprechend angepasst.
@@ -22,16 +22,26 @@
 - **Kontrollfragen** haben zusätzlich die Rückmeldung „Richtig.“ (Regel der Plattform: `:::richtig` und `:::falsch`).
 - **Abgleich:** Der Inhaltsabgleich gegen `Inhalte/` meldet keine fehlenden Sätze. Die Sätze mit Formeln und die drei angepassten Sätze stehen mit Begründung in `abgleich-ausnahmen.txt`.
 
+## Überarbeitung 30.11.2026 (Moritz)
+
+- **Animation „Licht im Medium“ direkt auf der Seite:** Das neue Werkzeug `animation` (nur Anzeige, nicht im Protokoll) zeigt die Animation unter dem Aufgabentext, ohne Link und Fenster. Dafür steht der Aufgabentext jetzt im Feld „Animation: Licht im Medium“ (`#br-anim-zeigen`), die Antwort darunter im Feld „Beobachtung: Licht im Medium“ (`#br-anim`, ID unverändert, gespeicherte Antworten bleiben).
+- **Wellenlänge und Außendruck:** Das neue Werkzeug `angaben` im Feld „Angaben zu eurem Aufbau“ (`#br-angaben`, sperrt) vor „Rechenweg und Ergebnis“: Die Gruppen wählen die Wellenlänge ihres Lasers (532 nm grün oder 632,8 nm rot, Helium-Neon) und tragen den im Labor gemessenen Außendruck p₀ in mbar ein; L = 5 cm bleibt als Angabe. Die Vorgaben λ = 532 nm und p₀ = 1013 mbar entfallen im Aufgabentext. Hinweis für Betreuende und Hintergrund Aufbau angepasst.
+- **Taschenrechner:** „Taschenrechner auf eurem iPad (z. B. GeoGebra oder CAS)“.
+
 ## Noch zu prüfen
+
+- **Neue Sätze vom 30.11. (bitte gegenlesen):**
+  - Angaben zum Aufbau: „Wählt die Wellenlänge eures Lasers aus. Messt den Außendruck p₀ im Labor und tragt ihn in mbar ein.“ Auswahl: „532 nm (grün)“, „632,8 nm (rot, Helium-Neon)“; Feld „Außendruck p₀ (im Labor gemessen): … mbar“; darunter fest „Länge der Küvette L = 5 cm“; bei ungültiger Eingabe „Tragt den Außendruck als Zahl in mbar ein, z. B. 1008.“; solange es fehlt: „Wählt die Wellenlänge und tragt den gemessenen Außendruck ein, dann geht es weiter.“
+  - Rechnung: „Berechnet den Brechungsindex von Luft mit der Steigung eurer Fit-Funktion und euren Angaben zum Aufbau.“
+  - Fit-Funktion: „Übertragt eure Messwerte in den Taschenrechner auf eurem iPad (z. B. GeoGebra oder CAS).“
+  - Hinweis für Betreuende: „Erwartung (Hintergrund Aufbau): Bei λ = 532 nm etwa 5 Wechsel pro 200 mbar, also m ≈ 0,025 pro mbar; bei λ = 632,8 nm entsprechend weniger Wechsel, m ≈ 0,021 pro mbar. Der erwartete Wert hängt vom gemessenen Außendruck p₀ ab, denn n_Luft − 1 ist proportional zum Druck: Bei Normaldruck (1013 mbar) ergibt sich n_Luft ≈ 1,00027, nahe dem Literaturwert 1,000292; bei niedrigerem Außendruck etwas weniger.“ (m ≈ 0,021 ist aus 0,025 · 532/632,8 gerechnet, nicht gemessen.)
+- Kapitel 4, Seite „Gangunterschied“, sagt weiterhin: „Der Laser eures Aufbaus emittiert Licht der Wellenlänge λ = 532 nm.“ Passt das noch, wenn Gruppen auch mit dem roten Laser (632,8 nm) arbeiten? Nicht geändert, weil nicht beauftragt.
+- Animation eingebettet: am iPad einmal ansehen (Höhe des Rahmens, Bedienung im Labormodus).
 
 - **Neue Sätze (bitte gegenlesen):**
   - Messung: „Weitere Zeilen erhaltet ihr über „Zeile hinzufügen“.“ (Quelle: „+ Zeile“; so heißt der Knopf der Plattform.)
-  - Fit-Funktion: „Übertragt eure Messwerte in den Taschenrechner auf eurem iPad. Wählt dort nacheinander verschiedene Fit-Funktionen aus.“ und „Notiert die Gleichung eurer Fit-Funktion mit ihren Parametern.“
-  - Rechnung: „Überprüft die Angaben zu eurem Aufbau: Wellenlänge λ = 532 nm, Länge der Küvette L = 5 cm, Außendruck p₀ = 1013 mbar.“ und „… notiert die Steigung und euer Ergebnis.“ (Quelle: „tragt … ein“.)
+  - Fit-Funktion: „Übertragt eure Messwerte in den Taschenrechner auf eurem iPad (z. B. GeoGebra oder CAS). Wählt dort nacheinander verschiedene Fit-Funktionen aus.“ und „Notiert die Gleichung eurer Fit-Funktion mit ihren Parametern.“
+  - Rechnung: „… notiert die Steigung und euer Ergebnis.“ (Quelle: „tragt … ein“.)
   - Tipps zur Rechnung (aus den Prüfmeldungen der Quelle): „Prüft die Einheiten: λ und L müssen in derselben Einheit stehen, und p₀ muss in derselben Einheit stehen wie Δp in der Steigung.“ und „Rundet nicht zu früh: n − 1 ist sehr klein. Gebt n deshalb mit mindestens fünf Nachkommastellen an.“
-  - Hinweis für Betreuende: „Erwartung (Hintergrund Aufbau): etwa 5 Wechsel pro 200 mbar, also m ≈ 0,025 pro mbar; damit n_Luft ≈ 1,00027, nahe dem Literaturwert 1,000292.“
-- Welcher Taschenrechner auf den iPads? Der Aufgabentext sagt nur „Taschenrechner auf eurem iPad“. Kann er eine Ursprungsgerade (y = m · x) und R² anzeigen?
-- Ist der Außendruck p₀ = 1013 mbar fest oder lesen die Gruppen ihn am Labortag ab? Der Text nennt 1013 mbar.
-- Die Animation öffnet sich in einem Fenster über der Seite, die Beobachtung steht darunter. Am iPad einmal ausprobieren, ob das Hin- und Herwechseln stört.
 - Die Messtabelle prüft nicht, ob mindestens fünf Messwertpaare eingetragen sind; ein Paar genügt, damit es weitergeht.
 - Küvette in der Simulation „Druck in der Küvette verändern“: Lage und Beschriftung in der Skizze wie in der Quelle; bitte einmal ansehen.
