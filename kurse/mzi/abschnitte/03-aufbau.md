@@ -61,16 +61,16 @@ Noch nicht richtig. Überlegt, wie genau ein Interferometer justiert sein muss.
 Holt die folgenden Bauteile an euren Platz und hakt ab, was ihr habt.
 
 :::liste
-1 × Laser <img src="media/teil-laser.jpg" alt="Laser mit Powerbank" width="160">
-2 × Spiegel <img src="media/teil-spiegel.jpg" alt="Spiegel" width="160">
-2 × Strahlteiler <img src="media/teil-strahlteiler.jpg" alt="Strahlteiler" width="160">
-1 × Aufweitungslinse <img src="media/teil-linse.jpg" alt="Aufweitungslinse" width="160">
-1 × Justierhilfe <img src="media/teil-justierhilfe.jpg" alt="Justierhilfe" width="160">
-1 × Schraubendreher <img src="media/teil-schraubendreher.jpg" alt="Schraubendreher" width="160">
-2 × Schirme <img src="media/teil-schirm.jpg" alt="Schirm mit Fuß" width="160">
-1 × Powerbank mit USB-Adapterkabel <img src="media/teil-laser.jpg" alt="Laser mit Powerbank und Kabel" width="160">
-8 × Fuß mit eckiger Basis <img src="media/teil-fuss-eckig-foto.jpg" alt="Fuß mit eckiger Basis" width="160">
-1 × runder Fuß mit Klemme (ggf. schon auf dem Breadboard) <img src="media/teil-fuss-rund.jpg" alt="Runder Fuß mit Klemme" width="160">
+1 × Laser<br><img src="media/teil-laser.jpg" alt="Laser mit Powerbank" width="130">
+2 × Spiegel<br><img src="media/teil-spiegel.jpg" alt="Spiegel" width="130">
+2 × Strahlteiler<br><img src="media/teil-strahlteiler.jpg" alt="Strahlteiler" width="130">
+1 × Aufweitungslinse<br><img src="media/teil-linse.jpg" alt="Aufweitungslinse" width="130">
+1 × Justierhilfe<br><img src="media/teil-justierhilfe.jpg" alt="Justierhilfe" width="130">
+1 × Schraubendreher<br><img src="media/teil-schraubendreher.jpg" alt="Schraubendreher" width="130">
+2 × Schirme<br><img src="media/teil-schirm.jpg" alt="Schirm mit Fuß" width="130">
+1 × Powerbank mit USB-Adapterkabel<br><img src="media/teil-laser.jpg" alt="Laser mit Powerbank und Kabel" width="130">
+8 × Fuß mit eckiger Basis<br><img src="media/teil-fuss-eckig-foto.jpg" alt="Fuß mit eckiger Basis" width="130">
+1 × runder Fuß mit Klemme (ggf. schon auf dem Breadboard)<br><img src="media/teil-fuss-rund.jpg" alt="Runder Fuß mit Klemme" width="130">
 :::
 
 ## Aufbau und Justage {#a-k3-aufbau}
